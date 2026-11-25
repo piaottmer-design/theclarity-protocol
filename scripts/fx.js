@@ -115,7 +115,7 @@
       if (f.cv.width !== w || f.cv.height !== h) { f.cv.width = w; f.cv.height = h; }
       var gl = f.ctx.gl, u = f.ctx.u;
       gl.viewport(0, 0, w, h);
-      var sz = f.sz * w / h; // radius as a share of the section width, like the original (0.15)
+      var sz = Math.max(f.sz * w, 150 * dpr * 0.75) / h; // 0.167 x width like the original, but never smaller than ~150px (phones)
       gl.uniform2f(u.res, w, h); gl.uniform1f(u.t, t + f.seed);
       gl.uniform2f(u.m1, f.p1[0], f.p1[1]); gl.uniform2f(u.m2, f.p2[0], f.p2[1]); gl.uniform2f(u.m3, f.p3[0], f.p3[1]);
       gl.uniform1f(u.sz, sz); gl.uniform1f(u.amp, f.energy * 0.08); gl.uniform3f(u.base, f.bg[0], f.bg[1], f.bg[2]);
