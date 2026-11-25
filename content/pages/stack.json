@@ -1,0 +1,24 @@
+{
+  "file": "stack/index.html",
+  "title": "The Clarity Stack | Coming soon",
+  "description": "The supplements from The Clarity Protocol, in one place, with a simple plan for how and when to take them. Coming soon.",
+  "sections": [
+    {
+      "type": "page-hero",
+      "theme": "blue",
+      "title": "The Clarity Stack.",
+      "sub": "Coming soon",
+      "paragraphs": [ "The supplements from <strong>The Clarity Protocol</strong>, in one place, with a simple plan for how and when to take them." ]
+    },
+    {
+      "type": "cta",
+      "theme": "cream",
+      "title": "Be the first to know",
+      "text": "Follow Feed Your Brain on Substack for the launch.",
+      "buttons": [
+        { "label": "Follow Feed Your Brain", "href": "@substack_subscribe", "external": true },
+        { "label": "About the book", "href": "book.html" }
+      ]
+    }
+  ]
+}

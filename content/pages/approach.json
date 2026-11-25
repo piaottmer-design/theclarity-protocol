@@ -1,0 +1,75 @@
+{
+  "file": "our-approach.html",
+  "title": "Our Approach | The Clarity Protocol",
+  "description": "An evidence-based approach to nutrition designed to support how we think, feel and function in everyday life.",
+  "sections": [
+    {
+      "type": "page-hero",
+      "theme": "blue",
+      "title": "Our Approach",
+      "paragraphs": [
+        "The Clarity Protocol is an evidence-based approach to nutrition designed to support how we think, feel and function in everyday life.",
+        "Rather than relying on restrictive diets or unnecessary complexity, it focuses on simple, sustainable principles that promote stable energy, metabolic health, digestion and long-term brain performance."
+      ]
+    },
+    {
+      "type": "accordion",
+      "theme": "cream",
+      "items": [
+        {
+          "title": "Brain-First Nutrition",
+          "text": "Using real food and balanced meals to support stable blood sugar, clearer thinking, and long-term brain performance."
+        },
+        {
+          "title": "Stable Energy",
+          "text": "Creating meals and routines that keep your energy steady throughout the day, without the crashes."
+        },
+        {
+          "title": "Digestion Support",
+          "text": "Improving digestion and reducing stress on the body to support focus, recovery, and overall wellbeing."
+        },
+        {
+          "title": "Sleep & Recovery",
+          "text": "Looking at the role of quality sleep, nervous system regulation, and recovery in how people think, feel, and perform."
+        },
+        {
+          "title": "Smart Supplementation",
+          "text": "Using supplementation intentionally to support cognition, energy, digestion, and overall function when needed."
+        },
+        {
+          "title": "Flexible Systems",
+          "text": "A practical approach designed for real life, whether working long hours, travelling, training, or managing demanding schedules."
+        },
+        {
+          "title": "Sustainable Habits",
+          "text": "Focusing on consistency and long-term function rather than restriction, perfection, or complicated rules."
+        },
+        {
+          "title": "Minimal Effort, Maximum Function",
+          "text": "Removing unnecessary complexity and helping people understand what actually supports the brain and body with less stress and more clarity."
+        }
+      ]
+    },
+    {
+      "type": "founder",
+      "theme": "cream",
+      "kicker": "Get to know more about the founder",
+      "title": "About the founder",
+      "image": "assets/img/pia.jpg",
+      "image_alt": "Pia Miriam, author of The Clarity Protocol",
+      "paragraphs": [
+        "Pia Miriam is a writer with a great interest in health and overall wellbeing, with a focus on nutrition, gut health, and brain and physical performance.",
+        "I look at nutrition as the foundation for clear thinking, stable energy, good digestion, and long-term health — giving the brain and body the conditions they are biologically designed to function well in.",
+        "The focus is on simple systems rather than complicated rules: it is not about perfection or obsession but about understanding what supports the body, reducing what creates stress on the system, and making food choices that help the brain and body perform better with less effort.",
+        "The concept of The Clarity Protocol is 'brain-first nutrition' — using real food and balanced meals for stable blood sugar. Looking at the benefits of good quality sleep, digestion support and smart supplementation to improve how people think, feel, and perform in everyday life.",
+        "It is a flexible system designed for modern schedules, focused less on restriction and more on understanding how the body responds to consistent habits over time. The core concept is: minimal effort, maximum function.",
+        "Over the years she has developed intentional and sustainable habits that can be applied to everyday life, especially for high performers and entrepreneurs like herself."
+      ]
+    },
+    {
+      "type": "statement",
+      "theme": "blue",
+      "text": "Removing the noise, simplifying the choices, and helping people understand what actually supports the brain and body — without overcomplication."
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "file": "index.html",
+  "title": "The Clarity Protocol | Brain-First Nutrition by Pia Miriam",
+  "description": "Evidence-based nutrition that helps you think more clearly, improve your energy and build long-term metabolic health. The book by Pia Miriam.",
+  "sections": [
+    {
+      "type": "hero",
+      "kicker": "This is a high-performance",
+      "title": "Mental Clarity System",
+      "buttons": [
+        {
+          "label": "Get the book!",
+          "href": "book.html",
+          "event": "book_click"
+        }
+      ],
+      "title_lines": [
+        "Mental Clarity",
+        "System"
+      ]
+    },
+    {
+      "type": "split",
+      "theme": "blue",
+      "title": "Maximum Function.<br>Minimal Effort.",
+      "text": "Evidence-based nutrition that helps you think more clearly, improve your energy and build long-term metabolic health. No fads. Just science.",
+      "image": "assets/img/book-hand.webp",
+      "image_alt": "A hand holding The Clarity Protocol hardcover book"
+    },
+    {
+      "type": "cards",
+      "theme": "cream",
+      "title": "Start here",
+      "cards": [
+        {
+          "image": "assets/img/cover.jpg",
+          "image_alt": "The Clarity Protocol, Volume 01 book cover",
+          "title": "Read the Book",
+          "sub": "Experience-based nutrition explained simply.",
+          "text": "Practical guides, research and everyday strategies for better energy, metabolism and brain health.",
+          "button": {
+            "label": "Get your copy on Amazon",
+            "href": "@amazon_hardcover",
+            "external": true,
+            "sponsored": true,
+            "event": "amazon_click"
+          },
+          "alt": {
+            "text": "Prefer to read on Kindle?",
+            "label": "Get the ebook",
+            "href": "@amazon_kindle",
+            "sponsored": true,
+            "event": "amazon_click"
+          }
+        },
+        {
+          "image": "assets/img/photo-breakfast.webp",
+          "image_alt": "A simple, nourishing breakfast",
+          "title": "Explore the Articles",
+          "sub": "Discover the principles behind The Clarity Protocol.",
+          "text": "A practical guide to brain-first nutrition, stable energy and long-term metabolic health.",
+          "button": {
+            "label": "Read Feed Your Brain on Substack",
+            "href": "@substack",
+            "external": true,
+            "event": "outbound_click"
+          }
+        }
+      ]
+    },
+    {
+      "type": "protocol",
+      "theme": "blue",
+      "title": "The Clarity Protocol",
+      "paragraphs": [
+        "is a practical guide to <strong>thinking clearly, sustaining energy, and supporting long-term brain performance</strong> through simple, effective nutrition. It cuts through the noise of modern health advice and focuses on what actually works: stabilising blood sugar, improving digestion, reducing inflammation, and building meals that support focus rather than disrupt it.",
+        "The book introduces a flexible system that fits into real life — whether you're working long hours, travelling, or managing a demanding schedule — so your body works with you, not against you.",
+        "Instead of strict diets or complex rules, The Clarity Protocol offers simple principles you can adapt to your own life."
+      ],
+      "accordion_title": "What actually matters to us…",
+      "items": [
+        {
+          "title": "Supporting Brain Performance",
+          "text": "Using nutrition, sleep, digestion support and supplementation to improve how people think, feel, and perform."
+        },
+        {
+          "title": "Stabilising Blood Sugar",
+          "text": "Building meals that support focus and stable energy rather than crashes and overstimulation."
+        },
+        {
+          "title": "Reducing Inflammation",
+          "text": "Reducing the internal stress that impacts clarity, energy, recovery, and long-term wellbeing."
+        },
+        {
+          "title": "Improving Digestion",
+          "text": "Supporting the gut to reduce stress on the body and improve how we feel and function daily."
+        },
+        {
+          "title": "Sustainable Habits",
+          "text": "A flexible system designed to fit around real life rather than strict routines or unrealistic perfection."
+        }
+      ]
+    },
+    {
+      "type": "feature",
+      "theme": "cream",
+      "title": "A simpler way to eat.",
+      "text": "The recipes in <strong>The Clarity Protocol</strong> are designed for real life: simple, nourishing meals that support focus, stable energy, digestion, and long-term wellbeing without unnecessary complexity.",
+      "image": "assets/img/photo-plate-eggs.jpg",
+      "image_alt": "A plate of eggs and vegetables"
+    },
+    {
+      "type": "articles",
+      "theme": "cream",
+      "title": "Notes on Clarity",
+      "sub": "Latest articles on Substack",
+      "intro": "An ongoing collection of essays, reflections, recipes, and frameworks exploring nutrition, cognition, digestion, routines, and modern living. A slower, more thoughtful space to continue the conversation beyond the book.",
+      "count": 3,
+      "button": {
+        "label": "Read more on Substack",
+        "href": "@substack",
+        "external": true
+      }
+    },
+    {
+      "type": "services",
+      "theme": "blue",
+      "title": "Work with me",
+      "items": [
+        {
+          "title": "Health writing for businesses",
+          "text": "Researched, fact-checked articles, newsletters and guides on nutrition and wellbeing, written in plain English and in your brand's voice."
+        },
+        {
+          "title": "Nutrition consultations",
+          "text": "One-to-one conversations about food, energy and digestion, built on the principles of The Clarity Protocol."
+        }
+      ],
+      "button": {
+        "label": "See how I can help",
+        "href": "work-with-me.html"
+      }
+    },
+    {
+      "type": "cta",
+      "theme": "cream",
+      "title": "Products I trust.",
+      "text": "The products I use in my own kitchen and daily routine, in one place, with a short note on why I chose each one.",
+      "buttons": [
+        {
+          "label": "See the products",
+          "href": "products.html"
+        }
+      ]
+    }
+  ]
+}

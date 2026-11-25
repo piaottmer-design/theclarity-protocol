@@ -1,0 +1,63 @@
+{
+  "name": "The Clarity Protocol",
+  "url": "https://www.theclarity-protocol.com",
+  "description": "Brain-first nutrition for clearer thinking, stable energy and long-term wellbeing. The book by Pia Miriam, articles and health writing.",
+  "nav": [
+    {
+      "label": "The Book",
+      "href": "book.html"
+    },
+    {
+      "label": "Products I trust",
+      "href": "products.html"
+    },
+    {
+      "label": "Our Approach",
+      "href": "our-approach.html"
+    },
+    {
+      "label": "Work with me",
+      "href": "work-with-me.html"
+    },
+    {
+      "label": "Contact",
+      "href": "contact.html"
+    }
+  ],
+  "nav_cta": null,
+  "links": {
+    "amazon_hardcover": "https://www.amazon.co.uk/dp/B0H7KVDJ31?tag=piamiriambrai-21",
+    "amazon_kindle": "https://www.amazon.co.uk/dp/B0H5WQ58DB?tag=piamiriambrai-21",
+    "substack": "https://piamiriam.substack.com",
+    "substack_subscribe": "https://piamiriam.substack.com/subscribe",
+    "linkedin": "https://www.linkedin.com/in/piamiriam",
+    "linkedin_company": "https://www.linkedin.com/company/the-clarity-protocol-uk/",
+    "substack_profile": "https://substack.com/@piamiriam"
+  },
+  "form": {
+    "web3forms_access_key": "",
+    "privacy_email": "",
+    "thanks_title": "Thank you!",
+    "thanks_text": "Your message is on its way. I'll get back to you within a few days."
+  },
+  "footer": {
+    "heading": "Brain-First Nutrition",
+    "tagline": "Minimal effort. Maximum function.",
+    "subscribe_label": "Subscribe on Substack",
+    "amazon_note": "As an Amazon Associate I earn from qualifying purchases.",
+    "credits": "JNPR® — Creative Direction and design by Mariana Ortega. The Clarity Protocol © 2026. All rights reserved.",
+    "privacy_label": "Privacy"
+  },
+  "analytics": {
+    "_note": "Public IDs, not secrets. Empty = no trackers, no cookie banner. Pia creates both in her own accounts.",
+    "ga4_id": "G-83B05NBPSK",
+    "clarity_id": ""
+  },
+  "cookie": {
+    "text": "I'd like to use Google Analytics and Microsoft Clarity to see how visitors use this site (pages, clicks and scrolls, with anything you type hidden). They only run if you accept.",
+    "accept": "Accept",
+    "decline": "Decline",
+    "settings": "Cookie settings",
+    "text_ga_only": "I'd like to use Google Analytics to see how visitors find and use this site. It only runs if you accept."
+  }
+}

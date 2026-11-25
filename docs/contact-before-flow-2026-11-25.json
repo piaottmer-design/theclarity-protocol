@@ -1,0 +1,35 @@
+{
+  "file": "contact.html",
+  "title": "Contact | The Clarity Protocol",
+  "description": "Get in touch with Pia Miriam about health writing for your business or the book.",
+  "sections": [
+    {
+      "type": "contact",
+      "theme": "cream",
+      "title": "Let's talk",
+      "intro": "Whether you'd like health writing for your business, have a question about the book, or just want to say hello, send me a message and I'll get back to you.",
+      "fields": {
+        "name": "Name",
+        "email": "Email",
+        "topic": "What is it about?",
+        "topics": [
+          {
+            "value": "writing",
+            "label": "Health writing for my business"
+          },
+          {
+            "value": "book",
+            "label": "The book"
+          },
+          {
+            "value": "other",
+            "label": "Something else"
+          }
+        ],
+        "message": "Message",
+        "consent": "I'll only use your details to reply to your message. See the <a href=\"privacy.html\">privacy notice</a>.",
+        "submit": "Send message"
+      }
+    }
+  ]
+}

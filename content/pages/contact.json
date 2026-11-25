@@ -1,0 +1,64 @@
+{
+  "file": "contact.html",
+  "title": "Contact | The Clarity Protocol",
+  "description": "Get in touch with Pia Miriam about health writing for your business or the book.",
+  "sections": [
+    {
+      "type": "contact",
+      "theme": "cream",
+      "title": "Let's talk",
+      "intro": "Whether you'd like health writing for your business, have a question about the book, or just want to say hello, send me a message and I'll get back to you.",
+      "flow": {
+        "step": "Step",
+        "of": "of",
+        "back": "Back",
+        "next": "Next",
+        "send": "Send message",
+        "sending": "Sending…",
+        "error": "Sorry, something went wrong. Please try again, or write to me on LinkedIn.",
+        "s1": "What can I help you with?",
+        "topics": [
+          {
+            "value": "writing",
+            "label": "Health writing for my business"
+          },
+          {
+            "value": "book",
+            "label": "A question about the book"
+          },
+          {
+            "value": "collab",
+            "label": "A collaboration or press"
+          },
+          {
+            "value": "waitlist",
+            "label": "Join the nutrition sessions waitlist"
+          },
+          {
+            "value": "other",
+            "label": "Something else"
+          }
+        ],
+        "s2": "Tell me a bit more",
+        "types_label": "What do you need? (choose any)",
+        "types": [
+          "Articles and blog posts",
+          "Newsletters",
+          "Supplement and ingredient explainers",
+          "Guides and recipes",
+          "Editing and proofreading"
+        ],
+        "brand": "Brand or company (optional)",
+        "message": "Your message",
+        "message_writing": "Anything else I should know? (optional)",
+        "s3": "Where can I reply?",
+        "name": "Name",
+        "email": "Email",
+        "consent": "I'll only use your details to reply to your message. See the <a href=\"privacy.html\">privacy notice</a>.",
+        "thanks_title": "Thank you!",
+        "thanks_text": "Your message is on its way. I'll get back to you within a few days.",
+        "message_waitlist": "What would you most like to work on? (optional) For example: steadier energy, eating well on busy days…"
+      }
+    }
+  ]
+}

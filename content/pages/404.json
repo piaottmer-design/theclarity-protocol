@@ -1,0 +1,37 @@
+{
+  "file": "404.html",
+  "title": "Page not found | The Clarity Protocol",
+  "description": "This page doesn't exist or has moved.",
+  "noindex": true,
+  "root_base": true,
+  "sections": [
+    {
+      "type": "page-hero",
+      "theme": "blue",
+      "title": "Page not found.",
+      "sub": "This page doesn't exist or has moved.",
+      "paragraphs": []
+    },
+    {
+      "type": "cta",
+      "theme": "cream",
+      "title": "Let's get you back.",
+      "text": "Start from the home page, or go straight to the book.",
+      "buttons": [
+        {
+          "label": "Back to the home page",
+          "href": "index.html"
+        },
+        {
+          "label": "Get the book on Amazon",
+          "href": "@amazon_hardcover",
+          "external": true,
+          "sponsored": true,
+          "event": "amazon_click",
+          "format": "hardcover",
+          "placement": "404_page"
+        }
+      ]
+    }
+  ]
+}

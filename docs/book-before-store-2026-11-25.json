@@ -1,0 +1,54 @@
+{
+  "file": "book.html",
+  "title": "The Book | The Clarity Protocol, Volume 01",
+  "description": "The Clarity Protocol, Volume 01: a nutrition system for productivity, resilience and longevity. Hardcover and Kindle on Amazon.",
+  "sections": [
+    {
+      "type": "page-hero",
+      "theme": "blue",
+      "title": "Choose your format",
+      "sub": "And start your journey"
+    },
+    {
+      "type": "products",
+      "theme": "cream",
+      "items": [
+        {
+          "image": "assets/img/book-hand.webp",
+          "image_alt": "The Clarity Protocol hardcover held in a hand",
+          "title": "The Clarity Protocol",
+          "label": "Hardcover",
+          "price": "£24.99",
+          "text": "A beautifully crafted hardcover edition designed to become your everyday reference for evidence-based nutrition and metabolic health.",
+          "button": { "label": "Buy on Amazon", "href": "@amazon_hardcover", "external": true, "event": "book_click" }
+        },
+        {
+          "image": "assets/img/book-tablet.webp",
+          "image_alt": "The Clarity Protocol ebook on a tablet",
+          "title": "The Clarity Protocol",
+          "label": "Kindle",
+          "price": "£0.99",
+          "text": "Instant access to The Clarity Protocol on any device. Practical nutrition guidance whenever and wherever you need it.",
+          "button": { "label": "Download on Amazon", "href": "@amazon_kindle", "external": true, "event": "book_click" }
+        },
+        {
+          "image": "assets/img/cover.jpg",
+          "image_alt": "The Clarity Protocol, Volume 01 cover",
+          "title": "The Clarity Protocol",
+          "label": "Paperback (8×10)",
+          "price": "Coming soon",
+          "text": "A larger paperback edition, coming soon to Amazon.",
+          "button": null
+        }
+      ],
+      "note": "Prices are set by Amazon and may change."
+    },
+    {
+      "type": "cta",
+      "theme": "blue",
+      "title": "Want more exclusive content?",
+      "text": "Join the readers of Feed Your Brain on Substack for new articles, recipes and supplement deep-dives.",
+      "buttons": [ { "label": "Subscribe to Substack", "href": "@substack_subscribe", "external": true } ]
+    }
+  ]
+}

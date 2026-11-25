@@ -1,0 +1,133 @@
+{
+  "file": "index.html",
+  "title": "The Clarity Protocol | Brain-First Nutrition by Pia Miriam",
+  "description": "Maximum fuel for your brain and body, so they can perform at their best. The Clarity Protocol, the book by Pia Miriam.",
+  "sections": [
+    {
+      "type": "hero",
+      "kicker": "This is a high-performance",
+      "title": "Mental Clarity System",
+      "title_lines": [
+        "Mental Clarity",
+        "System"
+      ],
+      "buttons": [],
+      "run": true
+    },
+    {
+      "type": "split",
+      "theme": "blue",
+      "title": "Maximum Function.<br>Minimal Effort.",
+      "text": "Maximum fuel for your brain and body, so they can perform at their best. Not through extremes, but through clarity.",
+      "image": "assets/img/book-hand.webp",
+      "image_alt": "A hand holding The Clarity Protocol hardcover book",
+      "buttons": [
+        {
+          "label": "Get the book!",
+          "href": "book.html",
+          "event": "book_click",
+          "placement": "home_intro"
+        }
+      ],
+      "run": true
+    },
+    {
+      "type": "protocol",
+      "theme": "blue",
+      "title": "The Clarity Protocol",
+      "paragraphs": [
+        "is a practical guide to <strong>thinking clearly, sustaining energy, and supporting long-term brain performance</strong> through simple, effective nutrition. It cuts through the noise of modern health advice and focuses on what actually works: stabilising blood sugar, improving digestion, reducing inflammation, and building meals that support focus rather than disrupt it.",
+        "The book introduces a flexible system that fits into real life — whether you're working long hours, travelling, or managing a demanding schedule — so your body works with you, not against you.",
+        "Instead of strict diets or complex rules, The Clarity Protocol offers simple principles you can adapt to your own life."
+      ],
+      "accordion_title": "What matters to us",
+      "items": [
+        {
+          "title": "Supporting Brain Performance",
+          "text": "Supporting the brain through nutrition, sleep, hydration, movement and the right supplements, so you think clearly, feel well and perform at your best."
+        },
+        {
+          "title": "Stabilising Blood Sugar",
+          "text": "Building meals that keep your energy steady and your focus sharp, without the crashes."
+        },
+        {
+          "title": "Reducing Inflammation",
+          "text": "Reducing the internal stress that affects your clarity, energy, recovery and long-term wellbeing."
+        },
+        {
+          "title": "Improving Digestion",
+          "text": "Supporting the gut to reduce stress on the body and improve how you feel and function every day."
+        },
+        {
+          "title": "Sustainable Habits",
+          "text": "A flexible system designed to fit around real life rather than strict routines or unrealistic restrictions."
+        }
+      ],
+      "run": true
+    },
+    {
+      "type": "feature",
+      "theme": "cream",
+      "title": "A simpler way to eat.",
+      "text": "The recipes in <strong>The Clarity Protocol</strong> are designed for real life: simple, nourishing meals that support focus, stable energy, digestion, and long-term wellbeing without unnecessary complexity.",
+      "image": "assets/img/photo-plate-eggs.jpg",
+      "image_alt": "A plate of eggs and vegetables"
+    },
+    {
+      "type": "articles",
+      "theme": "cream",
+      "title": "Notes on Clarity",
+      "sub": "Latest articles on Substack",
+      "intro": "An ongoing collection of essays, reflections, recipes, and frameworks exploring nutrition, cognition, digestion, routines, and modern living. A slower, more thoughtful space to continue the conversation beyond the book.",
+      "count": 3,
+      "button": {
+        "label": "Read more on Substack",
+        "href": "@substack_profile",
+        "external": true
+      },
+      "exclude": [
+        "colostrum"
+      ],
+      "pick": [
+        "supplement-deep-dive-no1-omega-3",
+        "about-sugar-and-why-i-am-grateful",
+        "chocolate-mousse-cake-without-the"
+      ]
+    },
+    {
+      "type": "services",
+      "theme": "blue",
+      "title": "Work with me",
+      "items": [
+        {
+          "title": "Health writing for businesses",
+          "text": "Researched, fact-checked articles, newsletters and guides on nutrition and wellbeing, written in plain English and in your brand's voice.",
+          "button": {
+            "label": "See how I can help",
+            "href": "work-with-me.html"
+          }
+        },
+        {
+          "title": "Nutrition sessions",
+          "text": "One-to-one sessions built on the principles of The Clarity Protocol are coming soon. Join the waitlist to be the first to know when they open.",
+          "button": {
+            "label": "Join the waitlist",
+            "href": "contact.html?topic=waitlist"
+          }
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "theme": "cream",
+      "title": "Products I trust.",
+      "text": "The products I use in my own kitchen and daily routine, in one place, with a short note on why I chose each one.",
+      "buttons": [
+        {
+          "label": "See the products",
+          "href": "products.html"
+        }
+      ]
+    }
+  ]
+}

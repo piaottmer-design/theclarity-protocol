@@ -1,0 +1,70 @@
+{
+  "_what": "Nutrition consultations, parked by Pia on 2026-11-25 until she has her qualifications (new year). To restore: put each item back where 'from' says.",
+  "work_page_section": {
+    "from": "content/pages/work.json → sections (after 'Health writing for businesses')",
+    "value": {
+      "type": "service",
+      "theme": "blue",
+      "number": "02",
+      "title": "Nutrition consultations",
+      "paragraphs": [
+        "One-to-one conversations about food, energy and digestion, built on the principles of The Clarity Protocol: no calorie counting, nothing off-limits, just simple habits that fit your life.",
+        "I'm not a doctor, dietitian or registered nutritionist, and consultations are not medical advice. If you have a medical condition or take medication, please check with your GP first."
+      ],
+      "list_title": "We can look at",
+      "list": [
+        "Stable energy through the day",
+        "Digestion and gut health",
+        "Simple, realistic meals",
+        "Building habits that last"
+      ],
+      "button": {
+        "label": "Enquire about a consultation",
+        "href": "contact.html?topic=consultation"
+      },
+      "image": "assets/img/photo-plate-eggs.jpg",
+      "image_alt": "A plate of eggs and vegetables"
+    }
+  },
+  "work_page_title": {
+    "from": "content/pages/work.json → title",
+    "value": "Work with me | Health writing and nutrition consultations | Pia Miriam"
+  },
+  "work_page_description": {
+    "from": "content/pages/work.json → description",
+    "value": "Researched, fact-checked health and wellbeing writing for businesses, and one-to-one nutrition consultations with Pia Miriam, author of The Clarity Protocol."
+  },
+  "home_services_item": {
+    "from": "content/pages/home.json → services → items[1]",
+    "value": {
+      "title": "Nutrition consultations",
+      "text": "One-to-one conversations about food, energy and digestion, built on the principles of The Clarity Protocol.",
+      "button": {
+        "label": "Join the waitlist",
+        "href": "contact.html?topic=consultation"
+      }
+    }
+  },
+  "contact_topic": {
+    "from": "content/pages/contact.json → contact → fields → topics",
+    "value": {
+      "value": "consultation",
+      "label": "A nutrition consultation"
+    }
+  },
+  "contact_texts": {
+    "from": "content/pages/contact.json (description + intro)",
+    "value": [
+      "Get in touch with Pia Miriam about health writing for your business, a nutrition consultation, or the book.",
+      "Whether you'd like health writing for your business, a nutrition consultation, or just want to say hello, send me a message and I'll get back to you."
+    ]
+  },
+  "site_description": {
+    "from": "content/site.json → description",
+    "value": "Brain-first nutrition for clearer thinking, stable energy and long-term wellbeing. The book by Pia Miriam, articles, health writing and consultations."
+  },
+  "privacy_sentence": {
+    "from": "content/pages/privacy.json → 'Why we use it'",
+    "value": "…to discuss writing work or a consultation with you."
+  }
+}

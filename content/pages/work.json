@@ -1,0 +1,53 @@
+{
+  "file": "work-with-me.html",
+  "title": "Work with me | Health writing | Pia Miriam",
+  "description": "Researched, fact-checked health and wellbeing writing for businesses, by Pia Miriam, author of The Clarity Protocol.",
+  "draft_note": "NEW COPY drafted by Clarity from Pia's CV, 2026-11-23. Pia to approve every line before launch.",
+  "sections": [
+    {
+      "type": "page-hero",
+      "theme": "blue",
+      "title": "Work with me",
+      "paragraphs": [
+        "Clear, accurate health writing for your business, and practical nutrition support for real life."
+      ]
+    },
+    {
+      "type": "service",
+      "theme": "cream",
+      "number": "01",
+      "title": "Health writing for businesses",
+      "paragraphs": [
+        "I write evidence-based health and wellbeing content for brands and publications. Every piece is researched and fact-checked, written in plain English, and adapted to your brand's voice.",
+        "I'm the author of <strong>The Clarity Protocol</strong> and write the newsletter <strong>Feed Your Brain</strong>: 29 articles since February 2026, including a five-part, fact-checked supplement deep-dive series."
+      ],
+      "list_title": "What I can write for you",
+      "list": [
+        "Articles and blog posts",
+        "Newsletters",
+        "Supplement and ingredient explainers",
+        "Guides and recipes",
+        "Editing and proofreading"
+      ],
+      "button": {
+        "label": "Ask about writing",
+        "href": "contact.html?topic=writing"
+      },
+      "image": "assets/img/photo-breakfast.webp",
+      "image_alt": "A simple, nourishing breakfast"
+    },
+    {
+      "type": "cta",
+      "theme": "blue",
+      "title": "Nutrition sessions",
+      "text": "Join the waitlist and I'll let you know when they open.",
+      "buttons": [
+        {
+          "label": "Join the waitlist",
+          "href": "contact.html?topic=waitlist"
+        }
+      ],
+      "left": true
+    }
+  ]
+}

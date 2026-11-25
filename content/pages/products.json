@@ -1,0 +1,74 @@
+{
+  "file": "products.html",
+  "title": "Products I Trust | The Clarity Protocol",
+  "description": "The products Pia Miriam uses herself, with a short note on why, and a link to buy each one. Affiliate links are clearly marked.",
+  "sections": [
+    {
+      "type": "page-hero",
+      "theme": "blue",
+      "title": "Products I trust.",
+      "sub": "What I actually use, in one place.",
+      "paragraphs": [
+        "These are the products I use in my own kitchen and daily routine. Each one has a short note on why I chose it, and a button that takes you straight to where you can buy it."
+      ]
+    },
+    {
+      "type": "trusted",
+      "theme": "cream",
+      "title": "My list",
+      "notices": [
+        {
+          "title": "Affiliate links",
+          "paragraphs": [
+            "The buttons on this page are affiliate links. If you buy through one, I earn a small commission, at no extra cost to you.",
+            "I only list products I use myself. As an Amazon Associate I earn from qualifying purchases."
+          ]
+        },
+        {
+          "title": "Check with your doctor first",
+          "paragraphs": [
+            "I am not a doctor, dietitian or certified health practitioner. This page shares what works for me. It is not medical advice.",
+            "Please speak to your GP or pharmacist before you start any new supplement, especially if you:"
+          ],
+          "list": [
+            "are pregnant, breastfeeding or trying to conceive",
+            "are under 18",
+            "have a heart condition or any other medical condition, including kidney or liver problems",
+            "take any prescribed medication (for example blood thinners, blood pressure or diabetes medication, or antidepressants)",
+            "have surgery coming up"
+          ],
+          "after": [
+            "Never stop or change a prescribed medicine without your doctor's advice. Follow the dose on the label, and stop if you notice any side effects. Supplements should not replace a varied, balanced diet.",
+            "Do your own research too. What works for me may not be right for you."
+          ]
+        }
+      ],
+      "_how_to_add_a_product": "Add an object to items: {\"category\": \"Supplement\", \"name\": \"...\", \"brand\": \"...\", \"image\": \"assets/img/products/....webp\", \"image_alt\": \"...\", \"why\": \"One or two sentences in Pia's words. No health claims unless they are on the GB nutrition and health claims register.\", \"shop\": \"Amazon\", \"href\": \"https://www.amazon.co.uk/dp/ASIN?tag=piamiriambrai-21\"}",
+      "items": [],
+      "empty": {
+        "title": "My list is on its way.",
+        "paragraphs": [
+          "I'm adding the products I use right now. Until then, everything I take, and why, is in the book."
+        ],
+        "buttons": [
+          {
+            "label": "Get the book on Amazon",
+            "href": "@amazon_hardcover",
+            "external": true,
+            "sponsored": true,
+            "event": "amazon_click",
+            "format": "hardcover",
+            "placement": "products_page"
+          }
+        ]
+      },
+      "small_print_title": "The small print, in plain words",
+      "small_print": [
+        "Everything on this page is for general information only. It is based on my own experience and research, and it is not a substitute for advice from your GP or another qualified health professional.",
+        "When you buy through a link, you buy from that shop, not from me. Their prices, delivery, returns and terms apply, and prices can change after I write about a product.",
+        "I take care to keep this page accurate and up to date, but research changes, and I can't promise a product is right for you. Always read the label before you use it.",
+        "Nothing on this page limits any liability that cannot be limited by law."
+      ]
+    }
+  ]
+}

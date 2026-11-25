@@ -1,0 +1,259 @@
+{
+  "file": "index.html",
+  "title": "The Clarity Protocol | Brain-First Nutrition by Pia Miriam",
+  "description": "Evidence-based nutrition that helps you think more clearly, improve your energy and build long-term metabolic health. The book by Pia Miriam.",
+  "sections": [
+    {
+      "type": "hero",
+      "kicker": "This is a high-performance",
+      "title": "Mental Clarity System",
+      "buttons": [
+        {
+          "label": "Get the book!",
+          "href": "book.html",
+          "event": "book_click"
+        }
+      ],
+      "title_lines": [
+        "Mental Clarity",
+        "System"
+      ]
+    },
+    {
+      "type": "story",
+      "kicker": "01 — The problem",
+      "lead": "Most entrepreneurs think success comes from working longer and pushing harder. More hours, more caffeine, more effort.",
+      "words": "Every idea, decision, email, strategy, and breakthrough comes from one place. If your brain is tired, inflamed, or under-fuelled, everything you do becomes harder.",
+      "punch": "Your brain is your business.",
+      "chips_title": "So many people struggle with",
+      "chips": [
+        "Brain fog",
+        "Energy crashes",
+        "Bloating",
+        "Digestive issues",
+        "Stress-driven eating",
+        "Confusing nutrition advice"
+      ],
+      "theme": "cream"
+    },
+    {
+      "type": "pillars",
+      "kicker": "02 — The system",
+      "title": "The Clarity Protocol.",
+      "text": "A practical guide to thinking clearly, sustaining energy, and supporting long-term brain performance through simple, effective nutrition. Instead of strict diets or complex rules: simple principles you can adapt to your own life.",
+      "items": [
+        {
+          "title": "Supporting Brain Performance",
+          "text": "Using nutrition, sleep, digestion support and supplementation to improve how people think, feel, and perform."
+        },
+        {
+          "title": "Stabilising Blood Sugar",
+          "text": "Building meals that support focus and stable energy rather than crashes and overstimulation."
+        },
+        {
+          "title": "Reducing Inflammation",
+          "text": "Reducing the internal stress that impacts clarity, energy, recovery, and long-term wellbeing."
+        },
+        {
+          "title": "Improving Digestion",
+          "text": "Supporting the gut to reduce stress on the body and improve how we feel and function daily."
+        },
+        {
+          "title": "Sustainable Habits",
+          "text": "A flexible system designed to fit around real life rather than strict routines or unrealistic perfection."
+        }
+      ],
+      "theme": "blue"
+    },
+    {
+      "type": "book3d",
+      "kicker": "03 — The book",
+      "title": "The Clarity Protocol.",
+      "sub": "A Nutrition System for Productivity, Resilience & Longevity",
+      "image": "assets/img/book-hand.webp",
+      "image_alt": "A hand holding The Clarity Protocol hardcover book",
+      "quote": "Your brain is your greatest business asset. If your nutrition is inconsistent, your focus, mood, and energy suffer and so does your work.",
+      "inside_title": "Inside the book",
+      "inside": [
+        "Foundations: brain health, sleep, hydration, gut health, stress and inflammation",
+        "A time-saving nutrition system, with recipes and templates",
+        "Supplements for brain and body, and how to choose them",
+        "Sustainability and consistency for the long term",
+        "Movement and other factors that help"
+      ],
+      "is_not": "Not a restrictive diet. Not a bodybuilding plan. Not a complicated biohacking manual.",
+      "is": "Practical. Minimal. Efficient. Sustainable.",
+      "buttons": [
+        {
+          "label": "Get the hardcover",
+          "href": "@amazon_hardcover",
+          "external": true,
+          "sponsored": true,
+          "event": "amazon_click"
+        },
+        {
+          "label": "Get the Kindle edition",
+          "href": "@amazon_kindle",
+          "external": true,
+          "sponsored": true,
+          "event": "amazon_click"
+        }
+      ],
+      "theme": "cream"
+    },
+    {
+      "type": "days",
+      "kicker": "04 — A day on the protocol",
+      "title": "Pick the day you're having.",
+      "text": "The templates in the book answer one question: what do I eat today? Choose the template that fits your day, then fill it with recipes from the book. Come here when you don't want to think.",
+      "items": [
+        {
+          "letter": "A",
+          "name": "Workweek focus",
+          "text": "For normal business days when you want steady focus, low stress on the body, and no energy crashes.",
+          "recipes": [
+            "Mushroom Frittata with Cherry Tomatoes & Basil",
+            "Probiotic Layer Crunch",
+            "Spinach & Feta Scramble"
+          ]
+        },
+        {
+          "letter": "B",
+          "name": "Long workdays",
+          "text": "For deadlines, meetings, and days where mental endurance matters more than anything else.",
+          "recipes": [
+            "Sardines in Scrambled Egg",
+            "Kefir Cheese with Linseed & Berries",
+            "Mediterranean Power Plate"
+          ]
+        },
+        {
+          "letter": "C",
+          "name": "Training days",
+          "text": "Supports workouts, recovery, and muscle while still protecting brain performance.",
+          "recipes": [
+            "Mexican-Style Protein Breakfast Tacos",
+            "Almond Porridge with Apricots",
+            "Mediterranean Power Plate"
+          ]
+        },
+        {
+          "letter": "D",
+          "name": "Travel & chaos",
+          "text": "For travelling, or days that don't go to plan.",
+          "recipes": [
+            "Sweet Pepper & Parmesan Egg Scramble",
+            "Mushroom Frittata with Cherry Tomatoes & Basil",
+            "Sardines in Scrambled Egg"
+          ]
+        },
+        {
+          "letter": "E",
+          "name": "No-cook & light days",
+          "text": "For days when energy or time is low.",
+          "recipes": [
+            "Probiotic Layer Crunch",
+            "Spinach & Feta Scramble",
+            "Mediterranean Power Plate"
+          ]
+        },
+        {
+          "letter": "F",
+          "name": "Cook-ahead days",
+          "text": "What to cook ahead of time, for the fridge or freezer, ready for manic days.",
+          "recipes": [
+            "Chia Puddings with Nuts and Fruit",
+            "Mediterranean Veg and Chicken",
+            "Sardine Salad"
+          ]
+        }
+      ],
+      "button": {
+        "label": "Get all the recipes in the book",
+        "href": "@amazon_hardcover",
+        "external": true,
+        "sponsored": true,
+        "event": "amazon_click"
+      },
+      "theme": "blue"
+    },
+    {
+      "type": "cta",
+      "theme": "cream",
+      "kicker": "05 — Products I trust",
+      "title": "Products I trust.",
+      "text": "The products I use in my own kitchen and daily routine, in one place, with a short note on why I chose each one.",
+      "buttons": [
+        {
+          "label": "See the products",
+          "href": "products.html"
+        }
+      ]
+    },
+    {
+      "type": "articles",
+      "theme": "blue",
+      "title": "Notes on Clarity",
+      "sub": "Latest articles on Substack",
+      "intro": "An ongoing collection of essays, reflections, recipes, and frameworks exploring nutrition, cognition, digestion, routines, and modern living. A slower, more thoughtful space to continue the conversation beyond the book.",
+      "count": 3,
+      "button": {
+        "label": "Read more on Substack",
+        "href": "@substack",
+        "external": true
+      },
+      "kicker": "06 — Notes on Clarity"
+    },
+    {
+      "type": "founder2",
+      "kicker": "07 — Behind the protocol",
+      "title": "Hi, I'm Pia.",
+      "image": "assets/img/pia.jpg",
+      "image_alt": "Pia Miriam, author of The Clarity Protocol",
+      "paragraphs": [
+        "I look at nutrition as the foundation for clear thinking, stable energy, good digestion, and long-term health.",
+        "In this book I pulled everything together that finally worked for me. I'm sharing it not because I think it's the only way, but because it might be exactly what you've been looking for too."
+      ],
+      "services_title": "Work with me",
+      "services": [
+        {
+          "title": "Health writing for businesses",
+          "text": "Researched, fact-checked articles, newsletters and guides on nutrition and wellbeing, written in plain English and in your brand's voice."
+        },
+        {
+          "title": "Nutrition consultations",
+          "text": "One-to-one conversations about food, energy and digestion, built on the principles of The Clarity Protocol."
+        }
+      ],
+      "button": {
+        "label": "See how I can help",
+        "href": "work-with-me.html"
+      },
+      "theme": "cream"
+    },
+    {
+      "type": "finale",
+      "lines": [
+        "Eat Better.",
+        "Think Clearer.",
+        "Perform Stronger."
+      ],
+      "buttons": [
+        {
+          "label": "Get the book",
+          "href": "@amazon_hardcover",
+          "external": true,
+          "sponsored": true,
+          "event": "amazon_click"
+        }
+      ],
+      "alt": {
+        "text": "Prefer Kindle?",
+        "label": "Get the ebook",
+        "href": "@amazon_kindle",
+        "sponsored": true,
+        "event": "amazon_click"
+      }
+    }
+  ]
+}

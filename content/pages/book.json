@@ -1,0 +1,44 @@
+{
+  "file": "book.html",
+  "title": "The Book | The Clarity Protocol by Pia Miriam",
+  "description": "The Clarity Protocol by Pia Miriam: a nutrition system for productivity, resilience and longevity. Hardcover and Kindle on Amazon.",
+  "sections": [
+    {
+      "type": "store",
+      "placement": "book_page",
+      "image": "assets/img/cover-front.jpg",
+      "image_alt": "The Clarity Protocol, Volume 01 book cover",
+      "title": "The Clarity Protocol.",
+      "sub": "A Nutrition System for Productivity, Resilience & Longevity",
+      "by": "By Pia Miriam",
+      "text": "A practical, no-nonsense nutrition guide for busy entrepreneurs, freelancers and high performers who want more focus, steady energy and better health, without complicated diets or time-consuming cooking.",
+      "choose": "Choose your format",
+      "formats": [
+        {
+          "id": "hardcover",
+          "name": "Hardcover",
+          "spec": "6 × 9 in · printed",
+          "price": "£24.99",
+          "href": "@amazon_hardcover",
+          "cta": "Buy on Amazon"
+        },
+        {
+          "id": "kindle",
+          "name": "Kindle",
+          "spec": "Read on any device",
+          "price": "£0.99",
+          "href": "@amazon_kindle",
+          "cta": "Get it on Kindle"
+        },
+        {
+          "id": "paperback",
+          "name": "Paperback",
+          "spec": "8 × 10 in · larger format",
+          "price": "Coming soon",
+          "cta": "Coming soon"
+        }
+      ],
+      "note": "All formats are sold on Amazon. Prices are set by Amazon and may change. As an Amazon Associate I earn from qualifying purchases."
+    }
+  ]
+}

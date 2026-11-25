@@ -1,0 +1,8 @@
+dist/
+_old-2026-11-09/
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+.github/
