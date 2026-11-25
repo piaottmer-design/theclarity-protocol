@@ -616,3 +616,7 @@ textarea.fi{resize:vertical}
 /* "What actually matters to us…" sits on the same baseline as the first line of "The Clarity Protocol" */
 .protocol-grid .acc-title{margin-top:clamp(8px,2.1vw,32px)}
 @media (max-width:980px){.protocol-grid .acc-title{margin-top:0}}
+@media (max-width:760px){.hero{min-height:auto;padding:136px 0 var(--s10)}.hero .btns{margin-top:var(--s5)}}
+/* book store on tablet/phone: cover on top, text below (must come after the desktop rules) */
+@media (max-width:980px){.store-grid{grid-template-columns:1fr;gap:var(--s5)}.store-cover{max-width:260px;justify-self:start;margin-top:0}}
+@media (max-width:600px){.fmts{grid-template-columns:1fr}.store{padding-top:120px}}
