@@ -17,16 +17,24 @@
       "theme": "cream",
       "items": [
         {
-          "title": "Brain-First Nutrition",
-          "text": "Using real food and balanced meals to support stable blood sugar, clearer thinking, and long-term brain performance."
+          "title": "Supporting Brain Performance",
+          "text": "Supporting the brain through nutrition, sleep, hydration, movement and the right supplements, so you think clearly, feel well and perform at your best."
         },
         {
-          "title": "Stable Energy",
-          "text": "Creating meals and routines that keep your energy steady throughout the day, without the crashes."
+          "title": "Stabilising Blood Sugar",
+          "text": "Building meals that keep your energy steady and your focus sharp, without the crashes."
         },
         {
-          "title": "Digestion Support",
-          "text": "Improving digestion and reducing stress on the body to support focus, recovery, and overall wellbeing."
+          "title": "Reducing Inflammation",
+          "text": "Reducing the internal stress that affects your clarity, energy, recovery and long-term wellbeing."
+        },
+        {
+          "title": "Improving Digestion",
+          "text": "Supporting the gut to reduce stress on the body and improve how you feel and function every day."
+        },
+        {
+          "title": "Sustainable Habits",
+          "text": "A flexible system designed to fit around real life rather than strict routines or unrealistic restrictions."
         },
         {
           "title": "Sleep & Recovery",
@@ -39,10 +47,6 @@
         {
           "title": "Flexible Systems",
           "text": "A practical approach designed for real life, whether working long hours, travelling, training, or managing demanding schedules."
-        },
-        {
-          "title": "Sustainable Habits",
-          "text": "Focusing on consistency and long-term function rather than restriction, perfection, or complicated rules."
         },
         {
           "title": "Minimal Effort, Maximum Function",
