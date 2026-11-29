@@ -550,14 +550,14 @@ def cookie_banner():
 
 def json_ld(p):
     pia = {"@type": "Person", "@id": SITE["url"] + "/#pia", "name": "Pia Miriam", "url": SITE["url"] + "/",
-           "sameAs": [LINKS["linkedin"], LINKS["substack_profile"], LINKS["substack"]], "jobTitle": "Author"}
+           "sameAs": [LINKS["linkedin"], LINKS["substack_profile"], LINKS["substack"], "https://www.goodreads.com/author/show/70860414.Pia_Miriam"], "jobTitle": "Author"}
     graph = [{"@type": "WebSite", "@id": SITE["url"] + "/#site", "name": SITE["name"], "url": SITE["url"] + "/",
               "description": SITE["description"], "publisher": {"@id": SITE["url"] + "/#pia"}}, pia]
     if p["file"] in ("index.html", "book.html"):
         graph.append({"@type": "Book", "name": "The Clarity Protocol: A Nutrition System for Productivity, Resilience & Longevity",
                       "author": {"@id": SITE["url"] + "/#pia"}, "url": SITE["url"] + "/book.html", "image": SITE["url"] + "/assets/img/cover-front.jpg",
                       "description": "A practical guide to thinking clearly, sustaining energy and supporting long-term brain performance through simple, effective nutrition. By Pia Miriam.",
-                      "inLanguage": "en-GB", "genre": "Health & Nutrition",
+                      "inLanguage": "en-GB", "genre": "Health & Nutrition", "sameAs": ["https://www.goodreads.com/book/show/254942907", "https://www.goodreads.com/book/show/254932198"],
                       "workExample": [
                           {"@type": "Book", "bookFormat": "https://schema.org/Hardcover", "url": LINKS["amazon_hardcover"]},
                           {"@type": "Book", "bookFormat": "https://schema.org/EBook", "url": LINKS["amazon_kindle"]}]})
@@ -569,7 +569,11 @@ def seo_files(pages):
             for p in pages if not p.get("noindex")]
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + "".join(f"  <url><loc>{E(u)}</loc></url>\n" for u in urls) + "</urlset>\n")
-    (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE['url']}/sitemap.xml\n")
+    # Everyone is welcome, AI search and answer engines included (Pia wants maximum visibility, 2026-11-29)
+    bots = ["Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
+            "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot", "Applebot-Extended", "DuckDuckBot", "CCBot", "Meta-ExternalAgent"]
+    (DIST / "robots.txt").write_text("".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots)
+                                     + f"User-agent: *\nAllow: /\n\nSitemap: {SITE['url']}/sitemap.xml\n")
     home = next(p for p in pages if p["file"] == "index.html")
     lines = [f"# {SITE['name']}", "", f"> {SITE['description']}", "",
              "The Clarity Protocol is a book and website by Pia Miriam about brain-first nutrition: " + home["description"], "",
@@ -677,7 +681,7 @@ def main():
     (DIST / "scripts").mkdir()
     for js in ("site.js", "fx.js", "analytics.js", "story.js"):
         shutil.copy(ROOT / "scripts" / js, DIST / "scripts" / js)
-    for f in ("CNAME", "favicon.ico", "googlef8ef468d9926e8e1.html"):
+    for f in ["CNAME", "favicon.ico", "googlef8ef468d9926e8e1.html"] + [x.name for x in ROOT.glob("*.txt") if len(x.stem) == 32]:
         if (ROOT / f).exists():
             shutil.copy(ROOT / f, DIST / f)
     pages = []
