@@ -723,3 +723,5 @@ html{background:var(--blue)}
   .footer-bottom{text-align:center;align-items:center}
   .footer-bottom .ck-link{display:block;margin:var(--s1) auto 0;width:max-content}
 }
+.credit-link{color:inherit;text-decoration:underline;text-decoration-color:rgba(253,253,253,.4);text-underline-offset:3px}
+.credit-link:hover{text-decoration-color:currentColor}
