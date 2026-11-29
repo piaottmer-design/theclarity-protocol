@@ -13,7 +13,7 @@
       ],
       "buttons": [
         {
-          "label": "Get the book!",
+          "label": "Get the book",
           "href": "book.html",
           "event": "book_click",
           "placement": "home_hero"

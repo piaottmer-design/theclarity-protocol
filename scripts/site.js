@@ -199,3 +199,6 @@
       .then(function () { send.disabled = false; send.textContent = label; });
   });
 })();
+
+// iPhone/iPad only show the pressed (:active) look when the page listens to touches
+document.addEventListener('touchstart', function () {}, { passive: true });
