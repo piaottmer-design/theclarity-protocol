@@ -550,12 +550,14 @@ def cookie_banner():
 
 def json_ld(p):
     pia = {"@type": "Person", "@id": SITE["url"] + "/#pia", "name": "Pia Miriam", "url": SITE["url"] + "/",
-           "sameAs": [LINKS["linkedin"], LINKS["substack"]]}
+           "sameAs": [LINKS["linkedin"], LINKS["substack_profile"], LINKS["substack"]], "jobTitle": "Author"}
     graph = [{"@type": "WebSite", "@id": SITE["url"] + "/#site", "name": SITE["name"], "url": SITE["url"] + "/",
               "description": SITE["description"], "publisher": {"@id": SITE["url"] + "/#pia"}}, pia]
     if p["file"] in ("index.html", "book.html"):
         graph.append({"@type": "Book", "name": "The Clarity Protocol: A Nutrition System for Productivity, Resilience & Longevity",
-                      "author": {"@id": SITE["url"] + "/#pia"}, "url": SITE["url"] + "/book.html", "image": SITE["url"] + "/assets/img/cover.jpg",
+                      "author": {"@id": SITE["url"] + "/#pia"}, "url": SITE["url"] + "/book.html", "image": SITE["url"] + "/assets/img/cover-front.jpg",
+                      "description": "A practical guide to thinking clearly, sustaining energy and supporting long-term brain performance through simple, effective nutrition. By Pia Miriam.",
+                      "inLanguage": "en-GB", "genre": "Health & Nutrition",
                       "workExample": [
                           {"@type": "Book", "bookFormat": "https://schema.org/Hardcover", "url": LINKS["amazon_hardcover"]},
                           {"@type": "Book", "bookFormat": "https://schema.org/EBook", "url": LINKS["amazon_kindle"]}]})
@@ -675,7 +677,7 @@ def main():
     (DIST / "scripts").mkdir()
     for js in ("site.js", "fx.js", "analytics.js", "story.js"):
         shutil.copy(ROOT / "scripts" / js, DIST / "scripts" / js)
-    for f in ("CNAME", "favicon.ico"):
+    for f in ("CNAME", "favicon.ico", "googlef8ef468d9926e8e1.html"):
         if (ROOT / f).exists():
             shutil.copy(ROOT / f, DIST / f)
     pages = []
