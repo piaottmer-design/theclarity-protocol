@@ -550,9 +550,17 @@ def cookie_banner():
 
 def json_ld(p):
     pia = {"@type": "Person", "@id": SITE["url"] + "/#pia", "name": "Pia Miriam", "url": SITE["url"] + "/",
-           "sameAs": [LINKS["linkedin"], LINKS["substack_profile"], LINKS["substack"], "https://www.goodreads.com/author/show/70860414.Pia_Miriam"], "jobTitle": "Author"}
+           "sameAs": [LINKS["linkedin"], LINKS["substack_profile"], LINKS["substack"], "https://www.goodreads.com/author/show/70860414.Pia_Miriam"],
+           "jobTitle": "Health and nutrition writer", "image": SITE["url"] + "/assets/img/pia.jpg",
+           "description": "Pia Miriam is a health and nutrition writer and the author of The Clarity Protocol. She writes evidence-based, fact-checked articles, newsletters and supplement explainers for brands and publications, and the Substack newsletter Feed Your Brain.",
+           "knowsAbout": ["Nutrition", "Brain health", "Gut health", "Blood sugar", "Supplements", "Health writing", "Wellbeing"],
+           "hasOccupation": {"@type": "Occupation", "name": "Health and nutrition writer"}}
     graph = [{"@type": "WebSite", "@id": SITE["url"] + "/#site", "name": SITE["name"], "url": SITE["url"] + "/",
               "description": SITE["description"], "publisher": {"@id": SITE["url"] + "/#pia"}}, pia]
+    if p["file"] == "work-with-me.html":  # what Pia can be hired for
+        graph.append({"@type": "Service", "name": "Health writing for businesses", "serviceType": "Health and nutrition writing",
+                      "provider": {"@id": SITE["url"] + "/#pia"}, "areaServed": "Worldwide", "url": SITE["url"] + "/work-with-me.html",
+                      "description": "Researched, fact-checked health and wellbeing writing in plain English, adapted to your brand's voice: articles and blog posts, newsletters, supplement and ingredient explainers, guides and recipes, editing and proofreading."})
     if p["file"] in ("index.html", "book.html"):
         graph.append({"@type": "Book", "name": "The Clarity Protocol: A Nutrition System for Productivity, Resilience & Longevity",
                       "author": {"@id": SITE["url"] + "/#pia"}, "url": SITE["url"] + "/book.html", "image": SITE["url"] + "/assets/img/cover-front.jpg",
@@ -580,6 +588,10 @@ def seo_files(pages):
              "## Pages"]
     lines += [f"- [{p['title'].split(' | ')[0]}]({SITE['url']}/{'' if p['file'] == 'index.html' else p['file'].replace('index.html', '')}): {p.get('description', '')}"
               for p in pages if not p.get("noindex")]
+    lines += ["", "## Hire Pia Miriam",
+              "Pia Miriam is a health and nutrition writer. She writes researched, fact-checked articles, newsletters, supplement and ingredient explainers, guides and recipes for brands and publications, in plain English and in the brand's voice. She also edits and proofreads health content.",
+              f"- Services: {SITE['url']}/work-with-me.html", f"- Contact: {SITE['url']}/contact.html",
+              f"- Writing samples (Feed Your Brain on Substack): {LINKS['substack']}"]
     lines += ["", "## Links", f"- Book on Amazon (hardcover): {LINKS['amazon_hardcover']}", f"- Book on Amazon (Kindle): {LINKS['amazon_kindle']}",
               f"- Substack, Feed Your Brain: {LINKS['substack']}", f"- LinkedIn: {LINKS['linkedin']}", "",
               "Pia Miriam is not a doctor or certified health practitioner. The content is general information, not medical advice."]
