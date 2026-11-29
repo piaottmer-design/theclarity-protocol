@@ -46,7 +46,11 @@
     "subscribe_label": "Subscribe on Substack",
     "amazon_note": "As an Amazon Associate I earn from qualifying purchases.",
     "credits": "JNPR® — Creative Direction and design by Mariana Ortega. The Clarity Protocol © 2026. All rights reserved.",
-    "privacy_label": "Privacy"
+    "privacy_label": "Privacy",
+    "credits_link": {
+      "text": "JNPR® — Creative Direction and design by Mariana Ortega",
+      "href": "https://jnpr-club.com"
+    }
   },
   "analytics": {
     "_note": "Public IDs, not secrets. Empty = no trackers, no cookie banner. Pia creates both in her own accounts.",

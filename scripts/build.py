@@ -503,6 +503,14 @@ def header(current):
 </header>'''
 
 
+def credits_html(f):
+    """Footer credits; the studio name links to its site (JNPR Club)."""
+    txt, cl = E(f["credits"]), f.get("credits_link")
+    if cl and E(cl["text"]) in txt:
+        txt = txt.replace(E(cl["text"]), f'<a class="credit-link" href="{E(cl["href"])}" target="_blank" rel="noopener">{E(cl["text"])}</a>', 1)
+    return txt
+
+
 def footer():
     f = SITE["footer"]
     nav = "".join(f'<a href="{E(n["href"])}">{E(n["label"])}</a>' for n in SITE["nav"] if n["href"] != "contact.html")
@@ -517,7 +525,7 @@ def footer():
       <a href="privacy.html">{E(f["privacy_label"])}</a>
     </div>
   </div>
-  <div class="wrap footer-bottom"><p>{E(f["credits"])}</p><p>{E(f["amazon_note"])}{cookie_link()}</p></div>
+  <div class="wrap footer-bottom"><p>{credits_html(f)}</p><p>{E(f["amazon_note"])}{cookie_link()}</p></div>
 </footer>{cookie_banner()}'''
 
 
