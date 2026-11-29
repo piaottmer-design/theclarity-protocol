@@ -572,6 +572,17 @@ def json_ld(p):
     return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/") + "</script>"
 
 
+def web_app_manifest():
+    """Lets phones install the site like an app ("Add to Home Screen" / "Install app"): own icon, full screen, brand blue."""
+    m = {"name": "The Clarity Protocol", "short_name": "Clarity", "description": SITE["description"],
+         "start_url": "/?utm_source=web_app&utm_medium=pwa&utm_campaign=home_screen", "scope": "/", "display": "standalone",
+         "background_color": "#0001F1", "theme_color": "#0001F1", "lang": "en-GB",
+         "icons": [{"src": "/assets/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+                   {"src": "/assets/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+                   {"src": "/assets/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}
+    (DIST / "manifest.webmanifest").write_text(json.dumps(m, indent=2, ensure_ascii=False) + "\n")
+
+
 def seo_files(pages):
     urls = [SITE["url"] + "/" + ("" if p["file"] == "index.html" else p["file"].replace("index.html", ""))
             for p in pages if not p.get("noindex")]
@@ -663,6 +674,7 @@ def page(p, articles):
 {json_ld(p)}
 <meta name="theme-color" content="#0001F1">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/img/favicon.png" type="image/png" sizes="64x64"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Clarity">
 <link rel="preload" href="assets/fonts/nohemi-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles/site.css?v={V}">
 </head>
@@ -705,6 +717,7 @@ def main():
         out.write_text(page(p, articles))
         print("  built", p["file"])
     seo_files([p for p in pages if p["file"] != "404.html"])
+    web_app_manifest()
     (DIST / ".nojekyll").write_text("")
     print(f"Done: {len(articles)} Substack articles available.")
 
