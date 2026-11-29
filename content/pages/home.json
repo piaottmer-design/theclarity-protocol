@@ -11,7 +11,14 @@
         "Mental Clarity",
         "System"
       ],
-      "buttons": [],
+      "buttons": [
+        {
+          "label": "Get the book!",
+          "href": "book.html",
+          "event": "book_click",
+          "placement": "home_hero"
+        }
+      ],
       "run": true
     },
     {
@@ -21,14 +28,7 @@
       "text": "Maximum fuel for your brain and body, so they can perform at their best. Not through extremes, but through clarity.",
       "image": "assets/img/book-hand.jpg",
       "image_alt": "A hand holding The Clarity Protocol hardcover book",
-      "buttons": [
-        {
-          "label": "Get the book!",
-          "href": "book.html",
-          "event": "book_click",
-          "placement": "home_intro"
-        }
-      ],
+      "buttons": [],
       "run": true
     },
     {
@@ -63,14 +63,7 @@
           "text": "A flexible system designed to fit around real life rather than strict routines or unrealistic restrictions."
         }
       ],
-      "run": true,
-      "buttons": [
-        {
-          "label": "Get the book",
-          "href": "book.html",
-          "placement": "home_protocol"
-        }
-      ]
+      "run": true
     },
     {
       "type": "feature",
