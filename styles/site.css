@@ -663,3 +663,31 @@ h1,h2,h3{margin:0 0 var(--s3)}
 /* header "Get the book": in the menu on desktop, beside the menu icon on phones */
 .head-cta{display:none}
 @media (max-width:760px){.head-cta{display:inline-flex;margin-left:auto;margin-right:var(--s1);position:relative;z-index:2}.nav .btn{display:none}}
+/* Notes on Clarity: tighter head (title → intro 24px, intro → cards 40px / 32px on phones) */
+.articles-head{row-gap:8px;margin-bottom:var(--s5,40px)}
+.articles-intro{padding-top:0}
+@media (max-width:760px){.articles-head{margin-bottom:var(--s4,32px)}}
+/* article cards: Read button on the left everywhere, bigger titles */
+.read-btn,.article .read-btn{justify-self:start}
+@media (max-width:760px){.read-btn{justify-self:start}}
+.article h3{font-size:1.75rem;line-height:1.15}
+@media (max-width:760px){.article h3{font-size:1.625rem}}
+/* No focus rings or selection boxes (Pia, 2026-11-29). Keyboard focus is shown by the same fill as hover, never a box. */
+*{-webkit-tap-highlight-color:transparent}
+:focus,:focus-visible{outline:none}
+.btn:focus-visible{box-shadow:none}
+.btn-blue:focus-visible{background:var(--blue);color:var(--white)}
+.btn-light:focus-visible{background:var(--white);color:var(--blue)}
+.opt input:focus-visible+span,.chip input:focus-visible+span{outline:none;border-color:var(--blue)}
+.btn-light:active,.btn-blue:active{border-color:currentColor;box-shadow:none}
+/* phones: a tapped button doesn't stay "hovered" (filled + glow) */
+@media (hover:none){
+  .btn-blue:hover{background:transparent;color:var(--blue);box-shadow:none}
+  .btn-light:hover,.hero .btn:hover{background:transparent;color:var(--white);box-shadow:none}
+  .opt span:hover{border-color:rgba(0,1,241,.25)}
+}
+/* contact flow: Back, Next and Send all the same size */
+.flow-nav .btn{min-width:128px}
+.flow-nav{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;width:max-content}
+.flow-nav .btn{padding-left:var(--s4);padding-right:var(--s4)}
+@media (max-width:760px){.flow-nav{margin:0 auto}}

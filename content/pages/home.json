@@ -63,7 +63,14 @@
           "text": "A flexible system designed to fit around real life rather than strict routines or unrealistic restrictions."
         }
       ],
-      "run": true
+      "run": true,
+      "buttons": [
+        {
+          "label": "Get the book",
+          "href": "book.html",
+          "placement": "home_protocol"
+        }
+      ]
     },
     {
       "type": "feature",

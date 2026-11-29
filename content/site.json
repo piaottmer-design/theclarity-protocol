@@ -24,7 +24,7 @@
       "href": "contact.html"
     }
   ],
-  "nav_cta": {"label": "Get the book", "href": "book.html", "placement": "header"},
+  "nav_cta": null,
   "links": {
     "amazon_hardcover": "https://www.amazon.co.uk/dp/B0H7KVDJ31?tag=piamiriambrai-21",
     "amazon_kindle": "https://www.amazon.co.uk/dp/B0H5WQ58DB?tag=piamiriambrai-21",

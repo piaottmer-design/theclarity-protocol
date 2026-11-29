@@ -155,7 +155,7 @@ def s_protocol(s):
     return f'''<section class="protocol {theme(s, "blue")} curve-bottom">
   <div class="glow glow-left" aria-hidden="true"></div>
   <div class="wrap protocol-grid">
-    <div><h2 class="display">{E(s["title"])}</h2>{paras(s["paragraphs"])}</div>
+    <div><h2 class="display">{E(s["title"])}</h2>{paras(s["paragraphs"])}{buttons(s.get("buttons"), "btn btn-light")}</div>
     <div><h2 class="h2 acc-title">{E(s["accordion_title"])}</h2>{accordion(s["items"])}</div>
   </div>
 </section>'''
@@ -287,7 +287,7 @@ def s_contact(s):
         <div class="prog"><span class="lbl">{E(f["step"])} <b class="cur">1</b> {E(f["of"])} {n}</span><i><b class="bar"></b></i></div>
         {body}
         <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div class="flow-nav"><button type="button" class="back btn btn-blue btn-sm" hidden>{E(f["back"])}</button><button type="button" class="next btn btn-blue">{E(f["next"])}</button><button type="submit" class="send btn btn-blue" hidden>{E(f["send"])}</button></div>
+        <div class="flow-nav"><button type="button" class="back btn btn-blue" hidden>{E(f["back"])}</button><button type="button" class="next btn btn-blue">{E(f["next"])}</button><button type="submit" class="send btn btn-blue" hidden>{E(f["send"])}</button></div>
       </form>
       <div class="flow-done" hidden><h2 class="h2">{E(f["thanks_title"])}</h2><p>{E(f["thanks_text"])}</p></div>
     </div>
