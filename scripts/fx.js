@@ -62,7 +62,7 @@
     while (bgEl && (bgc = getComputedStyle(bgEl).backgroundColor) && /rgba\(.*,\s*0\)|transparent/.test(bgc)) bgEl = bgEl.parentElement;
     var bg = ((bgc || '').match(/[\d.]+/g) || [0, 1, 241]).slice(0, 3).map(function (v) { return v / 255; });
     fxs.push({ cv: cv, ctx: ctx, sec: sec, on: false, home: home, target: home.slice(),
-      p1: home.slice(), p2: home.slice(), p3: home.slice(), bg: bg, sz: parseFloat(cv.dataset.size || '0.26'), seed: i * 17.3, energy: 0 });
+      p1: home.slice(), p2: [0, 0], p3: home.slice(), bg: bg, sz: parseFloat(cv.dataset.size || '0.26'), seed: i * 17.3, energy: 0 });
   });
   if (!fxs.length) return;
 
@@ -101,21 +101,32 @@
       } else if (f.touched) {
         // cursor left this section: the light stays where it was (no jump back)
       } else {
-        // no cursor here: drift slowly around its home spot
-        f.target = [f.home[0] + Math.sin(t * 0.21 + f.seed) * 0.05, f.home[1] + Math.cos(t * 0.17 + f.seed) * 0.04];
+        // no cursor (phones, or before the mouse arrives): drift slowly around its spot.
+        // In a tall blue area the spot follows the middle of the screen, so the light travels with the scroll.
+        var hy = f.home[1];
+        if (r.height > innerHeight * 1.3) hy = 1 - Math.min(1, Math.max(0, (innerHeight * 0.45 - r.top) / r.height));
+        f.target = [f.home[0] + Math.sin(t * 0.21 + f.seed) * 0.05, hy + Math.cos(t * 0.17 + f.seed) * 0.03];
       }
       var rh2 = Math.min(0.45, f.sz * f.sec.clientWidth / Math.max(1, f.sec.clientHeight)), rw2 = f.sz;
       f.target = [Math.min(1 - rw2, Math.max(rw2, f.target[0])), Math.min(1 - rh2, Math.max(rh2, f.target[1]))]; // never cut by an edge
-      var k1 = 1 - Math.exp(-dt / 1.7), ox = f.p1[0], oy = f.p1[1];
-      ease(f.p1, f.target, k1); // lazy drift, as measured on the original (about 2.5 s)
-      var vx = dt > 0 ? (f.p1[0] - ox) / dt : 0, vy = dt > 0 ? (f.p1[1] - oy) / dt : 0, kv = 1 - Math.exp(-dt / 0.25);
-      f.p2[0] += (vx - f.p2[0]) * kv; f.p2[1] += (vy - f.p2[1]) * kv; // smoothed velocity
+      // Spring (critically damped): the light picks up speed gently, glides, and settles without a hard stop.
+      // Positions are in pixels so it moves at the same pace across tall and short sections.
+      var W = f.sec.clientWidth, H = Math.max(1, f.sec.clientHeight), om = 1.9, n = 4, hdt = dt / n;
+      for (var i = 0; i < n; i++) {
+        var ax = om * om * (f.target[0] - f.p1[0]) * W - 2 * om * f.p2[0];
+        var ay = om * om * (f.target[1] - f.p1[1]) * H - 2 * om * f.p2[1];
+        var sp = 1400; // px/s top speed, so a far jump is a calm glide
+        f.p2[0] += ax * hdt; f.p2[1] += ay * hdt;
+        var m = Math.hypot(f.p2[0], f.p2[1]); if (m > sp) { f.p2[0] *= sp / m; f.p2[1] *= sp / m; }
+        f.p1[0] += f.p2[0] * hdt / W; f.p1[1] += f.p2[1] * hdt / H;
+      }
       f.energy *= Math.pow(0.96, dt * 60);
-      var w = Math.round(f.sec.clientWidth * dpr * 0.75), h = Math.round(f.sec.clientHeight * dpr * 0.75); // blurry light: lower res is fine
+      var q = Math.min(dpr * 0.75, Math.sqrt(900000 / Math.max(1, f.sec.clientWidth * f.sec.clientHeight))); // max ~0.9 MP: blurry light, low res is fine
+      var w = Math.round(f.sec.clientWidth * q), h = Math.round(f.sec.clientHeight * q);
       if (f.cv.width !== w || f.cv.height !== h) { f.cv.width = w; f.cv.height = h; }
       var gl = f.ctx.gl, u = f.ctx.u;
       gl.viewport(0, 0, w, h);
-      var sz = Math.max(f.sz * w, 150 * dpr * 0.75) / h; // 0.167 x width like the original, but never smaller than ~150px (phones)
+      var sz = Math.max(f.sz * w, 150 * q) / h; // 0.167 x width like the original, but never smaller than ~150px (phones)
       gl.uniform2f(u.res, w, h); gl.uniform1f(u.t, t + f.seed);
       gl.uniform2f(u.m1, f.p1[0], f.p1[1]); gl.uniform2f(u.m2, f.p2[0], f.p2[1]); gl.uniform2f(u.m3, f.p3[0], f.p3[1]);
       gl.uniform1f(u.sz, sz); gl.uniform1f(u.amp, f.energy * 0.08); gl.uniform3f(u.base, f.bg[0], f.bg[1], f.bg[2]);
