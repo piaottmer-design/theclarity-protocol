@@ -716,3 +716,10 @@ h1,h2,h3{margin:0 0 var(--s3)}
   .hero-title{font-size:calc((100vw - 48px) / 6.05)}
   .hero-title .l1,.hero-title .l2{white-space:nowrap}
 }
+/* Phones: blue (not white) when you pull past the top or bottom of the page */
+html{background:var(--blue)}
+/* Phones: footer small print centred; "Cookie settings" on its own line, centred (Pia, 2026-11-29) */
+@media (max-width:760px){
+  .footer-bottom{text-align:center;align-items:center}
+  .footer-bottom .ck-link{display:block;margin:var(--s1) auto 0;width:max-content}
+}
