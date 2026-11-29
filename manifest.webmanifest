@@ -1,0 +1,31 @@
+{
+  "name": "The Clarity Protocol",
+  "short_name": "Clarity",
+  "description": "Brain-first nutrition for clearer thinking, stable energy and long-term wellbeing. The book by Pia Miriam, articles and health writing.",
+  "start_url": "/?utm_source=web_app&utm_medium=pwa&utm_campaign=home_screen",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0001F1",
+  "theme_color": "#0001F1",
+  "lang": "en-GB",
+  "icons": [
+    {
+      "src": "/assets/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
