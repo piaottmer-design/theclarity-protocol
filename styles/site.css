@@ -691,3 +691,11 @@ h1,h2,h3{margin:0 0 var(--s3)}
 .flow-nav{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;width:max-content}
 .flow-nav .btn{padding-left:var(--s4);padding-right:var(--s4)}
 @media (max-width:760px){.flow-nav{margin:0 auto}}
+/* phones: calmer rhythm in the blue area (Pia, 2026-11-29): image → "The Clarity Protocol" 64px, text → "What matters to me" 64px */
+@media (max-width:760px){
+  .blue-run .split{padding-bottom:var(--s4)}
+  .blue-run .protocol{padding-top:var(--s4)}
+  .protocol-grid{row-gap:var(--s6)}
+}
+/* every section title sits 16px above its text: same as "The Clarity Protocol" */
+.articles-head{row-gap:0}
