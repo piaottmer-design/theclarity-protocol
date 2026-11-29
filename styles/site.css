@@ -628,3 +628,38 @@ textarea.fi{resize:vertical}
   .nav{z-index:1}
   .logo{position:relative;z-index:2}
 }
+
+/* ===== Review fixes 2026-11-29 ===== */
+/* cookie notice: brand blue, compact; on phones a slim bar flush with the bottom (no white block) */
+.cookie{background:var(--blue);color:var(--white);border:0;box-shadow:0 16px 40px rgba(0,0,60,.35)}
+.cookie a{color:var(--white)}
+@media (max-width:760px){.cookie{left:0;right:0;bottom:0;max-width:none;border-radius:16px 16px 0 0;padding:var(--s2) var(--s3) var(--s3)}.cookie p{font-size:.85rem;margin-bottom:var(--s1)}}
+/* footer bottom line: credits, then Amazon note + Cookie settings */
+.footer-bottom .ck-link{margin-left:var(--s2)}
+/* two cream sections in a row: no double gap ("A simpler way to eat" → "Notes on Clarity") */
+.feature.theme-cream + .articles.theme-cream{padding-top:0}
+/* article cards: rows line up across cards, small fixed gaps, a clear Read button */
+.article-grid{grid-auto-rows:auto}
+.article{display:grid;grid-row:span 4;grid-template-rows:subgrid}
+.article a{display:grid;grid-row:span 4;grid-template-rows:subgrid;gap:var(--s2);align-content:start}
+.article a>*{margin:0}
+.article .article-img{margin:0}
+.article h3{font-size:1.4rem;line-height:1.2}
+.article p:not(.meta){font-size:.95rem;opacity:.8}
+.read-btn{justify-self:start;align-self:start;pointer-events:none}
+.article a:hover .read-btn{background:var(--blue);color:var(--white)}
+/* phones: every button row is centred */
+@media (max-width:760px){
+  .btns,.buy,.flow-nav{justify-content:center}
+  .card-alt{text-align:center}
+  .read-btn{justify-self:center}
+  .svc .btns,.split-text .btns,.articles .btns{justify-content:center}
+}
+/* 8-point grid everywhere: paragraph and heading gaps in steps of 8 (were em-based: 17px, .5em…) */
+p{margin:0 0 var(--s2)}
+h1,h2,h3{margin:0 0 var(--s3)}
+.nav a:not(.btn){padding:var(--s1) 0}
+@media (max-width:760px){.page-hero,.legal{padding-top:136px}}
+/* header "Get the book": in the menu on desktop, beside the menu icon on phones */
+.head-cta{display:none}
+@media (max-width:760px){.head-cta{display:inline-flex;margin-left:auto;margin-right:var(--s1);position:relative;z-index:2}.nav .btn{display:none}}

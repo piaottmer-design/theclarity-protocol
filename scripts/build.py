@@ -182,7 +182,7 @@ def s_articles(s, articles):
       <a href="{E(a["link"])}" target="_blank" rel="noopener" data-event="article_click">
         {f'<div class="article-img">{img(a["image"], "")}</div>' if a["image"] else ""}
         <h3>{E(a["title"])}</h3><p>{E(a["excerpt"])}</p>
-        <span class="link-arrow">Read</span>
+        <span class="btn btn-blue btn-sm read-btn">Read</span>
       </a></article>''' for a in items)
     return f'''<section class="articles {theme(s)}">
   <div class="wrap">
@@ -497,6 +497,7 @@ def header(current):
   <div class="wrap header-inner">
     <a class="logo" href="index.html" aria-label="The Clarity Protocol, home"><img src="assets/img/tcp_logo_white.svg" alt="" width="64" height="64"></a>
     <nav class="nav" id="nav" aria-label="Main">{links}{button(SITE.get("nav_cta"), "btn btn-light btn-sm")}</nav>
+    {button(dict(SITE["nav_cta"], placement="header_mobile"), "btn btn-light btn-sm head-cta") if SITE.get("nav_cta") else ""}
     <button class="nav-toggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
   </div>
 </header>'''
@@ -516,7 +517,7 @@ def footer():
       <a href="privacy.html">{E(f["privacy_label"])}</a>
     </div>
   </div>
-  <div class="wrap footer-bottom"><p>{E(f["amazon_note"])}</p><p>{E(f["credits"])}{cookie_link()}</p></div>
+  <div class="wrap footer-bottom"><p>{E(f["credits"])}</p><p>{E(f["amazon_note"])}{cookie_link()}</p></div>
 </footer>{cookie_banner()}'''
 
 
@@ -544,7 +545,7 @@ def cookie_banner():
         c["text"] = c.get("text_ga_only", c["text"])  # Clarity not connected yet: don't mention it
     return f'''
 <div class="cookie" id="cookie" role="region" aria-label="Cookie notice"><p>{E(c["text"])} <a href="privacy.html">Privacy</a></p>
-  <div class="ck-b"><button type="button" class="btn btn-blue btn-sm" data-c="no">{E(c["decline"])}</button><button type="button" class="btn btn-blue btn-sm" data-c="yes">{E(c["accept"])}</button></div></div>'''
+  <div class="ck-b"><button type="button" class="btn btn-light btn-sm" data-c="no">{E(c["decline"])}</button><button type="button" class="btn btn-light btn-sm" data-c="yes">{E(c["accept"])}</button></div></div>'''
 
 
 def json_ld(p):
@@ -634,15 +635,16 @@ def page(p, articles):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(p["title"])}</title>
 <meta name="description" content="{E(p.get("description", SITE["description"]))}">
-<link rel="canonical" href="{E(canon)}">{robots}
+{"" if p.get("root_base") else chr(60)+'link rel="canonical" href="'+E(canon)+'">'}{robots}
 <meta property="og:type" content="website"><meta property="og:title" content="{E(p["title"])}">
 <meta property="og:description" content="{E(p.get("description", SITE["description"]))}">
 <meta property="og:url" content="{E(canon)}"><meta property="og:site_name" content="{E(SITE["name"])}">
 <meta property="og:image" content="{E(SITE["url"])}/assets/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(p["title"])}"><meta name="twitter:description" content="{E(p.get("description", SITE["description"]))}"><meta name="twitter:image" content="{E(SITE["url"])}/assets/img/og.jpg">
 {json_ld(p)}
 <meta name="theme-color" content="#0001F1">
-<link rel="icon" href="assets/img/favicon.png">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/img/favicon.png" type="image/png" sizes="64x64"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/nohemi-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles/site.css?v={V}">
 </head>
@@ -655,7 +657,7 @@ def page(p, articles):
 <script src="scripts/site.js?v={V}" defer></script>
 <script src="scripts/fx.js?v={V}" defer></script>
 <script src="scripts/story.js?v={V}" defer></script>
-<script src="scripts/analytics.js?v={V}" data-ga="{E(AN.get("ga4_id", ""))}" data-clarity="{E(AN.get("clarity_id", ""))}"></script>
+<script src="scripts/analytics.js?v={V}" data-ga="{E(AN.get("ga4_id", ""))}" data-clarity="{E(AN.get("clarity_id", ""))}" defer></script>
 </body>
 </html>
 '''
@@ -673,7 +675,7 @@ def main():
     (DIST / "scripts").mkdir()
     for js in ("site.js", "fx.js", "analytics.js", "story.js"):
         shutil.copy(ROOT / "scripts" / js, DIST / "scripts" / js)
-    for f in ("CNAME",):
+    for f in ("CNAME", "favicon.ico"):
         if (ROOT / f).exists():
             shutil.copy(ROOT / f, DIST / f)
     pages = []

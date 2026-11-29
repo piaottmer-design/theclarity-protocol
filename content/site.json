@@ -24,7 +24,7 @@
       "href": "contact.html"
     }
   ],
-  "nav_cta": null,
+  "nav_cta": {"label": "Get the book", "href": "book.html", "placement": "header"},
   "links": {
     "amazon_hardcover": "https://www.amazon.co.uk/dp/B0H7KVDJ31?tag=piamiriambrai-21",
     "amazon_kindle": "https://www.amazon.co.uk/dp/B0H5WQ58DB?tag=piamiriambrai-21",
@@ -35,7 +35,7 @@
     "substack_profile": "https://substack.com/@piamiriam"
   },
   "form": {
-    "web3forms_access_key": "",
+    "web3forms_access_key": "0ab3028e-4a58-476b-a84a-c57b9c6f55b4",
     "privacy_email": "",
     "thanks_title": "Thank you!",
     "thanks_text": "Your message is on its way. I'll get back to you within a few days."
@@ -51,7 +51,7 @@
   "analytics": {
     "_note": "Public IDs, not secrets. Empty = no trackers, no cookie banner. Pia creates both in her own accounts.",
     "ga4_id": "G-83B05NBPSK",
-    "clarity_id": ""
+    "clarity_id": "zldywcvkyp"
   },
   "cookie": {
     "text": "I'd like to use Google Analytics and Microsoft Clarity to see how visitors use this site (pages, clicks and scrolls, with anything you type hidden). They only run if you accept.",

@@ -19,7 +19,7 @@
       "theme": "blue",
       "title": "Maximum Function.<br>Minimal Effort.",
       "text": "Maximum fuel for your brain and body, so they can perform at their best. Not through extremes, but through clarity.",
-      "image": "assets/img/book-hand.webp",
+      "image": "assets/img/book-hand.jpg",
       "image_alt": "A hand holding The Clarity Protocol hardcover book",
       "buttons": [
         {
@@ -40,7 +40,7 @@
         "The book introduces a flexible system that fits into real life — whether you're working long hours, travelling, or managing a demanding schedule — so your body works with you, not against you.",
         "Instead of strict diets or complex rules, The Clarity Protocol offers simple principles you can adapt to your own life."
       ],
-      "accordion_title": "What matters to us",
+      "accordion_title": "What matters to me",
       "items": [
         {
           "title": "Supporting Brain Performance",
