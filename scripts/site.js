@@ -30,17 +30,20 @@
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
-  // Mobile menu
+  // Mobile menu: opens full screen; closes with the X, a link, Escape, or when the screen becomes wide
   var toggle = document.querySelector('.nav-toggle');
-  toggle.addEventListener('click', function () {
-    var open = document.body.classList.toggle('nav-open');
+  function setMenu(open) {
+    document.body.classList.toggle('nav-open', open);
     toggle.setAttribute('aria-expanded', open);
     toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    document.body.style.overflow = open ? 'hidden' : '';
-  });
-  document.querySelectorAll('.nav a').forEach(function (a) {
-    a.addEventListener('click', function () { document.body.classList.remove('nav-open'); document.body.style.overflow = ''; });
-  });
+    document.documentElement.style.overflow = document.body.style.overflow = open ? 'hidden' : '';
+  }
+  toggle.addEventListener('click', function () { setMenu(!document.body.classList.contains('nav-open')); });
+  document.querySelectorAll('.nav a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.body.classList.contains('nav-open')) { setMenu(false); toggle.focus(); } });
+  var wide = window.matchMedia('(min-width: 761px)');
+  var onWide = function () { if (wide.matches) setMenu(false); };
+  if (wide.addEventListener) wide.addEventListener('change', onWide); else if (wide.addListener) wide.addListener(onWide);
 
   // Fallback light (when WebGL is not available): the CSS glow follows the cursor in every blue section
   if (!reduce && window.matchMedia('(pointer: fine)').matches) {
