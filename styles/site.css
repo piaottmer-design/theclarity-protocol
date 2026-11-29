@@ -699,3 +699,8 @@ h1,h2,h3{margin:0 0 var(--s3)}
 }
 /* every section title sits 16px above its text: same as "The Clarity Protocol" */
 .articles-head{row-gap:0}
+/* Hero "Get the book!": outline like the other buttons (Pia, 2026-11-29). Fills white only on hover, click or tap. */
+.hero .btn{min-height:48px;padding:16px 32px;font-size:1rem;font-weight:500;background:transparent;color:var(--white);border-color:currentColor}
+@media (hover:hover){.hero .btn:hover{background:var(--white);color:var(--blue);border-color:var(--white);box-shadow:0 0 40px 6px rgba(248,151,31,.55)}}
+.hero .btn:active,.btn-light:active{background:var(--white);color:var(--blue);border-color:var(--white);box-shadow:none;transition-duration:.08s}
+@media (hover:none){.hero .btn:hover{background:transparent;color:var(--white);box-shadow:none}.hero .btn:active{background:var(--white);color:var(--blue)}}
