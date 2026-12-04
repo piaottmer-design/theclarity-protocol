@@ -19,7 +19,7 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/img/favicon.png" type="image/png" sizes="64x64"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Clarity">
 <link rel="preload" href="assets/fonts/nohemi-500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles/site.css?v=857be590">
+<link rel="stylesheet" href="styles/site.css?v=05a23219">
 </head>
 <body class="light-top">
 <a class="skip" href="#main">Skip to content</a>
@@ -45,26 +45,6 @@
       <p class="store-note">All formats are sold on Amazon. Prices are set by Amazon and may change.</p>
     </div>
   </div>
-</section><section class="inside theme-cream" id="look-inside" aria-labelledby="inside-title">
-  <div class="wrap ins-box" data-mode="kindle">
-    <div class="ins-side">
-      <h2 class="sec-title" id="inside-title">Look inside.</h2>
-      <div class="ins-tabs" role="tablist" aria-label="Preview format"><button type="button" role="tab" class="ins-tab on" aria-selected="true" data-mode="kindle">Kindle</button><button type="button" role="tab" class="ins-tab" aria-selected="false" data-mode="print">Print</button></div>
-      <p class="ins-cap"><span class="ins-cap-k">How it reads on Kindle or a reading app</span><span class="ins-cap-p">How the printed page looks</span><br><span class="ins-num">Page 1 of 5</span></p>
-    </div>
-    <div class="ins-card">
-      <div class="ins-stage"><button type="button" class="rev-arrow ins-arrow" data-step="-1" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <div class="ins-frame"><div class="ins-screen"><img class="ins-page on" src="assets/img/cover-front.jpg" alt="The Clarity Protocol, front cover" loading="eager" decoding="async"><img class="ins-page" src="assets/img/inside/page-2.jpg" alt="Table of contents" loading="lazy" decoding="async"><img class="ins-page" src="assets/img/inside/page-3.jpg" alt="Introduction, first page" loading="lazy" decoding="async"><img class="ins-page" src="assets/img/inside/page-4.jpg" alt="Introduction, second page" loading="lazy" decoding="async"><img class="ins-page" src="assets/img/inside/page-5.jpg" alt="The Problem" loading="lazy" decoding="async"></div></div>
-      <button type="button" class="rev-arrow ins-arrow" data-step="1" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="ins-dots"><button type="button" class="ins-dot on" data-go="0" aria-label="Page 1"></button><button type="button" class="ins-dot" data-go="1" aria-label="Page 2"></button><button type="button" class="ins-dot" data-go="2" aria-label="Page 3"></button><button type="button" class="ins-dot" data-go="3" aria-label="Page 4"></button><button type="button" class="ins-dot" data-go="4" aria-label="Page 5"></button></div></div>
-      
-    </div>
-  </div>
-  <script>(function(){function T(n,p){document.dispatchEvent(new CustomEvent("tcp:track",{detail:{name:n,params:p}}))}var PL=document.body.dataset.page||location.pathname.replace(/^.*\//,"")||"index.html",c=document.querySelector(".ins-box"),ps=c.querySelectorAll(".ins-page"),ds=c.querySelectorAll(".ins-dot"),num=c.querySelector(".ins-num"),ab=c.querySelectorAll(".ins-arrow"),n=ps.length,k=0;
-  function go(i,dir){i=Math.max(0,Math.min(n-1,i));if(i===k)return;var out=ps[k];out.classList.remove("on","in-l","in-r");out.classList.add(dir>0?"out-l":"out-r");setTimeout(function(){out.classList.remove("out-l","out-r")},600);k=i;ps[k].classList.remove("out-l","out-r");ps[k].classList.add("on",dir>0?"in-r":"in-l");ds.forEach(function(d,j){d.classList.toggle("on",j===k)});num.textContent="Page "+(k+1)+" of "+n;T("look_inside_page",{page:k+1,mode:c.dataset.mode,placement:PL});ab[0].disabled=k===0;ab[1].disabled=k===n-1}
-  ab.forEach(function(b){b.addEventListener("click",function(){go(k+(+b.dataset.step),+b.dataset.step)})});ds.forEach(function(d){d.addEventListener("click",function(){var i=+d.dataset.go;go(i,i>k?1:-1)})});ab[0].disabled=true;
-  var x0=null;c.addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});c.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(k+(dx<0?1:-1),dx<0?1:-1);x0=null});
-  c.addEventListener("keydown",function(e){if(e.key==="ArrowRight")go(k+1,1);if(e.key==="ArrowLeft")go(k-1,-1)});
-  document.querySelectorAll(".ins-tab").forEach(function(t){t.addEventListener("click",function(){c.dataset.mode=t.dataset.mode;T("look_inside_mode",{mode:t.dataset.mode,placement:PL});document.querySelectorAll(".ins-tab").forEach(function(u){var on=u===t;u.classList.toggle("on",on);u.setAttribute("aria-selected",on)})})})})();</script>
 </section><section class="reviews theme-cream" id="reviews" aria-labelledby="reviews-title">
   <div class="wrap">
     <div class="rev-head"><div><h2 class="sec-title" id="reviews-title">What readers say.</h2></div><div class="rev-nav"><button type="button" class="rev-arrow" data-dir="-1" aria-label="Previous reviews"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="rev-arrow" data-dir="1" aria-label="Next reviews"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
@@ -96,6 +76,26 @@
     <div class="rev-bar" aria-hidden="true"><i></i></div><div class="btns rev-more"><a class="btn btn-blue" href="https://www.amazon.co.uk/product-reviews/B0H7KVDJ31" target="_blank" rel="noopener" data-event="amazon_click" data-format="reviews" data-placement="book_reviews">Read all reviews on Amazon</a></div>
   </div>
   <script>function T(n,p){document.dispatchEvent(new CustomEvent("tcp:track",{detail:{name:n,params:p}}))}document.querySelectorAll(".rev").forEach(function(c){var b=c.querySelector(".rev-body"),t=c.querySelector(".rev-more-btn");function chk(){c.classList.toggle("long",!c.classList.contains("open")&&b.scrollHeight>b.clientHeight+2)}t.addEventListener("click",function(){c.classList.add("open");c.classList.remove("long");t.setAttribute("aria-expanded","true");T("review_read_more",{reviewer:c.querySelector(".rev-name").textContent})});chk();addEventListener("resize",chk)});(function(){var g=document.querySelector(".rev-grid"),bs=document.querySelectorAll(".rev-arrow");var bar=document.querySelector(".rev-bar i");function st(){bs[0].disabled=g.scrollLeft<4;bs[1].disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-4;var w=g.clientWidth/g.scrollWidth;bar.style.width=(w*100)+"%";bar.style.transform="translateX("+(g.scrollLeft/g.clientWidth*100)+"%)"}var busy=0,target=0;function step(){var c=g.querySelector(".rev");return c.offsetWidth+parseFloat(getComputedStyle(g).columnGap||24)}function glide(to){var max=g.scrollWidth-g.clientWidth;to=Math.max(0,Math.min(max,to));target=to;var from=g.scrollLeft,d=to-from;if(Math.abs(d)<1)return;if(matchMedia("(prefers-reduced-motion: reduce)").matches){g.scrollLeft=to;return}var t0=performance.now(),D=700,edge=(to<=0||to>=max);busy++;g.style.scrollSnapType="none";function ease(t){var c1=edge?0:1.15,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)}function f(n){var t=Math.min(1,(n-t0)/D);g.scrollLeft=from+d*ease(t);if(t<1&&target===to)requestAnimationFrame(f);else{busy--;if(!busy)g.style.scrollSnapType=""}}requestAnimationFrame(f)}bs.forEach(function(b){b.addEventListener("click",function(){var s=step(),base=busy?target:Math.round(g.scrollLeft/s)*s;glide(base+(+b.dataset.dir)*s);T("reviews_scroll",{direction:+b.dataset.dir>0?"next":"previous"})})});g.addEventListener("scroll",st,{passive:true});g.querySelectorAll(".rev").forEach(function(c,i){c.style.setProperty("--i",i)});if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&g.querySelector(".rev.in"))e.target.classList.add("in");e.target.classList.toggle("off",e.intersectionRatio<.85)})},{root:g,threshold:[0,.85,1]});g.querySelectorAll(".rev").forEach(function(c){io.observe(c)})}addEventListener("resize",st);st()})();</script>
+</section><section class="inside theme-cream" id="look-inside" aria-labelledby="inside-title">
+  <div class="wrap ins-box" data-mode="kindle">
+    <div class="ins-side">
+      <h2 class="sec-title" id="inside-title">Look inside.</h2>
+      <div class="ins-tabs" role="tablist" aria-label="Preview format"><button type="button" role="tab" class="ins-tab on" aria-selected="true" data-mode="kindle">Kindle</button><button type="button" role="tab" class="ins-tab" aria-selected="false" data-mode="print">Print</button></div>
+      <p class="ins-cap"><span class="ins-cap-k">How it reads on Kindle or a reading app</span><span class="ins-cap-p">How the printed page looks</span><br><span class="ins-num">Page 1 of 5</span></p>
+    </div>
+    <div class="ins-card">
+      <div class="ins-stage"><button type="button" class="rev-arrow ins-arrow" data-step="-1" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="ins-frame"><div class="ins-screen"><img class="ins-page on" src="assets/img/cover-front.jpg" alt="The Clarity Protocol, front cover" loading="eager" decoding="async"><img class="ins-page" src="assets/img/inside/page-2.jpg" alt="Table of contents" loading="lazy" decoding="async"><img class="ins-page" src="assets/img/inside/page-3.jpg" alt="Introduction, first page" loading="lazy" decoding="async"><img class="ins-page" src="assets/img/inside/page-4.jpg" alt="Introduction, second page" loading="lazy" decoding="async"><img class="ins-page" src="assets/img/inside/page-5.jpg" alt="The Problem" loading="lazy" decoding="async"></div></div>
+      <button type="button" class="rev-arrow ins-arrow" data-step="1" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><div class="ins-dots"><button type="button" class="ins-dot on" data-go="0" aria-label="Page 1"></button><button type="button" class="ins-dot" data-go="1" aria-label="Page 2"></button><button type="button" class="ins-dot" data-go="2" aria-label="Page 3"></button><button type="button" class="ins-dot" data-go="3" aria-label="Page 4"></button><button type="button" class="ins-dot" data-go="4" aria-label="Page 5"></button></div></div>
+      
+    </div>
+  </div>
+  <script>(function(){function T(n,p){document.dispatchEvent(new CustomEvent("tcp:track",{detail:{name:n,params:p}}))}var PL=document.body.dataset.page||location.pathname.replace(/^.*\//,"")||"index.html",c=document.querySelector(".ins-box"),ps=c.querySelectorAll(".ins-page"),ds=c.querySelectorAll(".ins-dot"),num=c.querySelector(".ins-num"),ab=c.querySelectorAll(".ins-arrow"),n=ps.length,k=0;
+  function go(i,dir){i=Math.max(0,Math.min(n-1,i));if(i===k)return;var out=ps[k];out.classList.remove("on","in-l","in-r");out.classList.add(dir>0?"out-l":"out-r");setTimeout(function(){out.classList.remove("out-l","out-r")},600);k=i;ps[k].classList.remove("out-l","out-r");ps[k].classList.add("on",dir>0?"in-r":"in-l");ds.forEach(function(d,j){d.classList.toggle("on",j===k)});num.textContent="Page "+(k+1)+" of "+n;T("look_inside_page",{page:k+1,mode:c.dataset.mode,placement:PL});ab[0].disabled=k===0;ab[1].disabled=k===n-1}
+  ab.forEach(function(b){b.addEventListener("click",function(){go(k+(+b.dataset.step),+b.dataset.step)})});ds.forEach(function(d){d.addEventListener("click",function(){var i=+d.dataset.go;go(i,i>k?1:-1)})});ab[0].disabled=true;
+  var x0=null;c.addEventListener("touchstart",function(e){x0=e.touches[0].clientX},{passive:true});c.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(k+(dx<0?1:-1),dx<0?1:-1);x0=null});
+  c.addEventListener("keydown",function(e){if(e.key==="ArrowRight")go(k+1,1);if(e.key==="ArrowLeft")go(k-1,-1)});
+  document.querySelectorAll(".ins-tab").forEach(function(t){t.addEventListener("click",function(){c.dataset.mode=t.dataset.mode;T("look_inside_mode",{mode:t.dataset.mode,placement:PL});document.querySelectorAll(".ins-tab").forEach(function(u){var on=u===t;u.classList.toggle("on",on);u.setAttribute("aria-selected",on)})})})})();</script>
 </section>
 </main>
 <footer class="site-footer theme-blue">
@@ -113,9 +113,9 @@
 </footer><script>(function(){var l=document.querySelector(".footer-logo.logo-anim");if(!l)return;if(!("IntersectionObserver" in window)){l.classList.add("play");return}var t=null;function play(){l.classList.remove("play");requestAnimationFrame(function(){requestAnimationFrame(function(){l.classList.add("play")})})}var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){if(!t){play();t=setInterval(play,5000)}}else if(t){clearInterval(t);t=null}},{threshold:.6});io.observe(l)})();</script>
 <div class="cookie" id="cookie" role="region" aria-label="Cookie notice"><p>I&#x27;d like to use Google Analytics and Microsoft Clarity to see how visitors use this site (pages, clicks and scrolls, with anything you type hidden). They only run if you accept. <a href="privacy.html">Privacy</a></p>
   <div class="ck-b"><button type="button" class="btn btn-light btn-sm" data-c="no">Decline</button><button type="button" class="btn btn-light btn-sm" data-c="yes">Accept</button></div></div>
-<script src="scripts/site.js?v=857be590" defer></script>
-<script src="scripts/fx.js?v=857be590" defer></script>
-<script src="scripts/story.js?v=857be590" defer></script>
-<script src="scripts/analytics.js?v=857be590" data-ga="G-83B05NBPSK" data-clarity="zldywcvkyp" defer></script>
+<script src="scripts/site.js?v=05a23219" defer></script>
+<script src="scripts/fx.js?v=05a23219" defer></script>
+<script src="scripts/story.js?v=05a23219" defer></script>
+<script src="scripts/analytics.js?v=05a23219" data-ga="G-83B05NBPSK" data-clarity="zldywcvkyp" defer></script>
 </body>
 </html>
