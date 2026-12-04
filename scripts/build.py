@@ -658,7 +658,7 @@ def page(p, articles):
             parts.append(one(S[i])); i += 1
     body = "".join(parts)
     body = add_fx(body)
-    canon = SITE["url"] + "/" + ("" if p["file"] == "index.html" else p["file"])
+    canon = SITE["url"] + "/" + ("" if p["file"] == "index.html" else p["file"].removesuffix("index.html"))
     robots = '<meta name="robots" content="noindex">' if p.get("noindex") else ""
     base = '\n<base href="' + "../" * p["file"].count("/") + '">' if "/" in p["file"] else ""
     if p.get("root_base"):
