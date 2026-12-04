@@ -161,7 +161,9 @@
           "text": "One-to-one sessions built on the principles of The Clarity Protocol are coming soon. Join the waitlist to be the first to know when they open.",
           "button": {
             "label": "Join the waitlist",
-            "href": "contact.html?topic=waitlist"
+            "href": "waitlist.html",
+            "event": "waitlist_click",
+            "placement": "home_services"
           }
         }
       ]

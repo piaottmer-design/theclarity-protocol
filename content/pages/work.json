@@ -41,13 +41,15 @@
       "theme": "blue",
       "title": "Nutrition sessions",
       "text": "Join the waitlist and I'll let you know when they open.",
+      "left": true,
       "buttons": [
         {
           "label": "Join the waitlist",
-          "href": "contact.html?topic=waitlist"
+          "href": "waitlist.html",
+          "event": "waitlist_click",
+          "placement": "work_with_me"
         }
-      ],
-      "left": true
+      ]
     }
   ]
 }

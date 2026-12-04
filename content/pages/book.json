@@ -38,7 +38,12 @@
           "cta": "Coming soon"
         }
       ],
-      "note": "All formats are sold on Amazon. Prices are set by Amazon and may change."
+      "note": "All formats are sold on Amazon. Prices are set by Amazon and may change.",
+      "credit": {
+        "text": "Edited and designed by",
+        "name": "Mariana Ortega",
+        "href": "https://jnpr-club.com"
+      }
     },
     {
       "type": "reviews",

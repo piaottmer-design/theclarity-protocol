@@ -57,7 +57,11 @@
         "consent": "I'll only use your details to reply to your message. See the <a href=\"privacy.html\">privacy notice</a>.",
         "thanks_title": "Thank you!",
         "thanks_text": "Your message is on its way. I'll get back to you within a few days.",
-        "message_waitlist": "What would you most like to work on? (optional) For example: steadier energy, eating well on busy days…"
+        "message_waitlist": "What would you most like to work on? (optional) For example: steadier energy, eating well on busy days…",
+        "consent_waitlist": "I'll only use your details to email you when sessions open. See the <a href=\"privacy.html\">privacy notice</a>.",
+        "send_waitlist": "Join the waitlist",
+        "thanks_title_waitlist": "You're on the list.",
+        "thanks_text_waitlist": "I'll email you when the nutrition sessions open."
       }
     }
   ]
