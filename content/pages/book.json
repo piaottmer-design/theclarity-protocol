@@ -41,41 +41,6 @@
       "note": "All formats are sold on Amazon. Prices are set by Amazon and may change."
     },
     {
-      "type": "inside",
-      "_note": "First pages from the 03/12/2026 interior PDF (8x10). Page images live in assets/img/inside/.",
-      "title": "Look inside.",
-      "tabs": {
-        "kindle": "Kindle",
-        "print": "Print"
-      },
-      "captions": {
-        "kindle": "How it reads on Kindle or a reading app",
-        "print": "How the printed page looks"
-      },
-      "pages": [
-        {
-          "src": "assets/img/cover-front.jpg",
-          "alt": "The Clarity Protocol, front cover"
-        },
-        {
-          "src": "assets/img/inside/page-2.jpg",
-          "alt": "Table of contents"
-        },
-        {
-          "src": "assets/img/inside/page-3.jpg",
-          "alt": "Introduction, first page"
-        },
-        {
-          "src": "assets/img/inside/page-4.jpg",
-          "alt": "Introduction, second page"
-        },
-        {
-          "src": "assets/img/inside/page-5.jpg",
-          "alt": "The Problem"
-        }
-      ]
-    },
-    {
       "type": "reviews",
       "_note": "Copied verbatim from Amazon UK (pasted by Mariana 04/12/2026). Never edit a review's words; trim only with an ellipsis. Do not show these while the site uses Amazon affiliate links.",
       "title": "What readers say.",
@@ -145,6 +110,41 @@
           "text": [
             "A well thought out book, good knowledge with great insight. The recipes are especially easy to do and very tasty."
           ]
+        }
+      ]
+    },
+    {
+      "type": "inside",
+      "_note": "First pages from the 03/12/2026 interior PDF (8x10). Page images live in assets/img/inside/.",
+      "title": "Look inside.",
+      "tabs": {
+        "kindle": "Kindle",
+        "print": "Print"
+      },
+      "captions": {
+        "kindle": "How it reads on Kindle or a reading app",
+        "print": "How the printed page looks"
+      },
+      "pages": [
+        {
+          "src": "assets/img/cover-front.jpg",
+          "alt": "The Clarity Protocol, front cover"
+        },
+        {
+          "src": "assets/img/inside/page-2.jpg",
+          "alt": "Table of contents"
+        },
+        {
+          "src": "assets/img/inside/page-3.jpg",
+          "alt": "Introduction, first page"
+        },
+        {
+          "src": "assets/img/inside/page-4.jpg",
+          "alt": "Introduction, second page"
+        },
+        {
+          "src": "assets/img/inside/page-5.jpg",
+          "alt": "The Problem"
         }
       ]
     }
