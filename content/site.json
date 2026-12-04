@@ -26,8 +26,9 @@
   ],
   "nav_cta": null,
   "links": {
-    "amazon_hardcover": "https://www.amazon.co.uk/dp/B0H7KVDJ31?tag=piamiriambrai-21",
-    "amazon_kindle": "https://www.amazon.co.uk/dp/B0H5WQ58DB?tag=piamiriambrai-21",
+    "amazon_hardcover": "https://www.amazon.co.uk/dp/B0H7KVDJ31",
+    "amazon_reviews": "https://www.amazon.co.uk/product-reviews/B0H7KVDJ31",
+    "amazon_kindle": "https://www.amazon.co.uk/dp/B0H5WQ58DB",
     "substack": "https://piamiriam.substack.com",
     "substack_subscribe": "https://piamiriam.substack.com/subscribe",
     "linkedin": "https://www.linkedin.com/in/piamiriam",
@@ -44,9 +45,15 @@
     "heading": "Brain-First Nutrition",
     "tagline": "Minimal effort. Maximum function.",
     "subscribe_label": "Subscribe on Substack",
-    "amazon_note": "As an Amazon Associate I earn from qualifying purchases.",
+    "amazon_note": "",
     "credits": "JNPR® — Creative Direction and design by Mariana Ortega. The Clarity Protocol © 2026. All rights reserved.",
     "privacy_label": "Privacy",
+    "credits_logo": {
+      "src": "assets/img/jnpr-wordmark.svg",
+      "href": "https://jnpr-club.com",
+      "label": "JNPR: creative direction and design by Mariana Ortega",
+      "after": "The Clarity Protocol © 2026. All rights reserved."
+    },
     "credits_link": {
       "text": "JNPR® — Creative Direction and design by Mariana Ortega",
       "href": "https://jnpr-club.com"
