@@ -952,3 +952,5 @@ main{background:var(--cream)}
 .fi{box-sizing:border-box;min-width:0}.step{grid-template-columns:minmax(0,1fr)}
 .flow{grid-template-columns:minmax(0,1fr)}
 @media (max-width:760px){.flow-nav{width:100%}.flow-nav .btn{min-width:0;padding-left:var(--s2);padding-right:var(--s2);white-space:nowrap}}
+/* Book page: editor/designer credit under the author */
+.store-credit{display:block;margin-top:4px}.store-credit a{color:inherit}
