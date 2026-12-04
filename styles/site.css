@@ -938,3 +938,10 @@ html{background:var(--blue)}
 @media (max-width:640px){.ins-card .btns{flex-direction:column;align-items:stretch;gap:var(--s1)}.ins-card .btns .btn{width:100%}}
 /* reviews carousel: horizontal only, no stray vertical scroll or page bounce */
 .rev-grid{overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+/* Phones: never white when the page bounces past the top or bottom */
+body{background:var(--blue)}
+main{background:var(--cream)}
+/* Book page: store → reviews right away → look inside */
+.store + .reviews{padding-top:var(--s2)}
+.reviews + .inside{padding-top:var(--s4)}
+.reviews:has(+ .inside){padding-bottom:var(--s4)}
