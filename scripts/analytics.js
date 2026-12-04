@@ -2,7 +2,8 @@
    Nothing from Google or Microsoft loads until the visitor presses Accept. Decline removes their cookies.
    The choice is kept on this device only (localStorage key "tcp-consent" = "yes" / "no"), not in a cookie.
    IDs come from content/site.json → "analytics" (they are public by design, not secrets).
-   Events (only sent after Accept): amazon_click (format + placement), book_click, substack_click, outbound_click, form_sent (topic only). */
+   Events (only sent after Accept): amazon_click (format + placement), book_click, substack_click, outbound_click, form_sent (topic only),
+   look_inside_page (page, mode, placement), look_inside_mode (mode, placement), reviews_scroll (direction), review_read_more (reviewer). */
 (function () {
   var me = document.currentScript;
   var GA_ID = me && me.dataset.ga || '';
@@ -82,6 +83,8 @@
     else if (url.hostname !== location.hostname) { p.link_domain = url.hostname; track('outbound_click', p); }
     else if (a.dataset.event) track(a.dataset.event, p);
   }, true);
+  // viewer, carousel and other widgets fire tcp:track with {name, params}; only sent after Accept
+  document.addEventListener('tcp:track', function (ev) { var d = ev.detail || {}; if (d.name) track(d.name, d.params || {}); });
   // site.js fires this after the contact form is sent; only the chosen topic goes to Google, never name, email or message
   document.addEventListener('tcp:form-sent', function (ev) { track('form_sent', { topic: (ev.detail && ev.detail.topic) || '' }); });
 })();
