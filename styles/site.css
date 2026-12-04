@@ -725,3 +725,216 @@ html{background:var(--blue)}
 }
 .credit-link{color:inherit;text-decoration:underline;text-decoration-color:rgba(253,253,253,.4);text-underline-offset:3px}
 .credit-link:hover{text-decoration-color:currentColor}
+
+/* ===== Reader reviews (book page) — Amazon reviews in the site style ===== */
+.reviews{padding:var(--s4) 0 var(--s12)}
+.rev-head .sec-title{margin-bottom:var(--s5)}
+.rev-grid{columns:3;column-gap:var(--s3)}
+.rev{break-inside:avoid;margin:0 0 var(--s3);padding:var(--s4);background:#fff;border:1.5px solid rgba(0,1,241,.18);border-radius:16px;display:flex;flex-direction:column;gap:var(--s2)}
+.rev-stars{display:flex;gap:2px;color:var(--orange)}
+.rev-stars svg{width:20px;height:20px;fill:currentColor}
+.rev blockquote{margin:0}
+.rev-title{font-size:1.35rem;line-height:1.15;margin:0 0 var(--s2)}
+.rev blockquote p{font-size:.95rem;line-height:1.6;margin:0 0 .75em}
+.rev blockquote p:last-child{margin:0}
+.rev figcaption{display:flex;flex-direction:column;gap:2px;padding-top:var(--s2);border-top:1px solid rgba(0,1,241,.12)}
+.rev-name{font-family:var(--f-head);font-size:1.05rem}
+.rev-src{font-family:var(--f-meta);font-size:.78rem;opacity:.7}
+.rev-more{justify-content:center;margin-top:var(--s5)}
+@media (max-width:980px){.rev-grid{columns:2}}
+@media (max-width:640px){.rev-grid{columns:1}.rev{padding:var(--s3)}}
+.rev-more-btn{display:none;align-self:flex-start;background:none;border:0;padding:0;font:600 .9rem/1.4 var(--f-body);color:var(--blue);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media (max-width:640px){.rev:not(.open) .rev-body{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.rev.long .rev-more-btn{display:block}}
+/* reviews: tighter rhythm (Mariana 04/12: no empty space) */
+.store:has(+ .reviews){padding-bottom:var(--s4)}
+.reviews{padding:var(--s4) 0 var(--s8)}
+.rev-head .sec-title{margin-bottom:var(--s3)}
+.rev{padding:var(--s3);gap:var(--s2)}
+.rev-title{margin-bottom:var(--s1)}
+.rev-more{margin-top:var(--s1)}
+@media (max-width:640px){.rev-title{font-size:1.15rem}.rev{gap:var(--s1)}.rev figcaption{margin-top:var(--s1)}}
+/* reviews in rows: tops and bottoms aligned, name pinned to the bottom */
+.rev-grid{columns:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+.rev{margin:0}
+.rev figcaption{margin-top:auto}
+@media (max-width:980px){.rev-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.rev-grid{grid-template-columns:1fr;gap:var(--s2)}}
+/* desktop too: short excerpt + Read more, like mobile (Mariana 04/12) */
+.rev:not(.open) .rev-body{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.rev.long .rev-more-btn{display:block}
+.rev-title{font-size:1.25rem}
+.rev-grid{align-items:start}
+/* ===== reviews carousel (Mariana 04/12) ===== */
+.rev-head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s3)}
+.rev-nav{display:flex;gap:var(--s1);margin-bottom:var(--s3)}
+.rev-arrow{width:48px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1.5px solid rgba(0,1,241,.3);background:#fff;color:var(--blue);cursor:pointer;padding:0;transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
+.rev-arrow svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rev-arrow:hover:not(:disabled){background:var(--blue);color:var(--white);border-color:var(--blue)}
+.rev-arrow:disabled{opacity:.35;cursor:default}
+.rev-grid{display:flex;grid-template-columns:none;gap:var(--s3);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;align-items:stretch;padding-bottom:var(--s1)}
+.rev-grid::-webkit-scrollbar{display:none}
+.rev-grid:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
+.rev-grid .rev{flex:0 0 calc((100% - 2*var(--s3))/3);scroll-snap-align:start}
+@media (max-width:980px){.rev-grid .rev{flex-basis:calc((100% - var(--s3))/2)}}
+@media (max-width:640px){
+  .rev-head{display:block}.rev-nav{display:none}
+  .rev-grid{gap:var(--s2);margin:0 calc(-1*var(--gut));padding:0 var(--gut) var(--s1);scroll-padding:0 var(--gut)}
+  .rev-grid .rev{flex-basis:85%}
+}
+.rev-bar{position:relative;width:160px;height:3px;margin:var(--s3) auto 0;border-radius:2px;background:rgba(0,1,241,.15);overflow:hidden}
+.rev-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--blue);border-radius:2px;transition:transform .2s linear}
+.rev-more{margin-top:var(--s3)}
+/* carousel motion: cards rise in one after another; cards leaving the view soften */
+.reviews .rev.reveal{opacity:0;transform:translateY(24px);filter:none;transition:opacity .8s var(--ease),transform .8s var(--ease),box-shadow .4s var(--ease),border-color .4s var(--ease);transition-delay:calc(var(--i,0)*90ms)}
+.reviews .rev.reveal.in{opacity:1;transform:none}
+.reviews .rev.reveal.in.off{opacity:.45;transform:scale(.97);transition-delay:0s}
+.reviews .rev.in:hover{box-shadow:0 16px 32px rgba(0,1,241,.12);border-color:rgba(0,1,241,.35)}
+.rev-bar i{transition:transform .45s var(--ease),width .45s var(--ease)}
+@media (prefers-reduced-motion:reduce){.reviews .rev.reveal{opacity:1;transform:none;transition:none}.reviews .rev.reveal.in.off{opacity:1;transform:none}}
+/* logo: the period starts big and orange, shrinks into place, glows like the book cover, then turns white */
+.logo-svg{display:block;width:96px;height:96px;color:#F5F5F5;transition:width .4s var(--ease),height .4s var(--ease);overflow:visible}
+.scrolled .logo-svg{width:68px;height:68px}
+.logo-dot{fill:#F5F5F5;transform-box:fill-box;transform-origin:50% 50%}
+.logo-glow{opacity:0;transform-box:fill-box;transform-origin:50% 50%;pointer-events:none}
+.js .logo-dot{animation:dotShrink 1.3s cubic-bezier(.34,1.45,.5,1) .4s both,dotColor 2.6s ease .4s both}
+.js .logo-glow{animation:dotGlow 2.6s ease .4s both}
+.logo:hover .logo-dot{animation:dotPulse .9s cubic-bezier(.34,1.5,.5,1) both,dotColor 1.6s ease both}
+.logo:hover .logo-glow{animation:dotGlow 1.6s ease both}
+@keyframes dotShrink{0%{transform:scale(5);opacity:0}15%{opacity:1}70%{transform:scale(.85)}100%{transform:none;opacity:1}}
+@keyframes dotPulse{0%{transform:scale(2.2)}60%{transform:scale(.9)}100%{transform:none}}
+@keyframes dotColor{0%,62%{fill:var(--orange)}100%{fill:#F5F5F5}}
+@keyframes dotGlow{0%,30%{opacity:0;transform:scale(.4)}55%{opacity:1;transform:scale(1)}72%{opacity:.85;transform:scale(1.1)}100%{opacity:0;transform:scale(1.3)}}
+@media (prefers-reduced-motion:reduce){.js .logo-dot,.logo:hover .logo-dot,.js .logo-glow,.logo:hover .logo-glow{animation:none}}
+@media (max-width:760px){.logo-svg,.scrolled .logo-svg{width:64px;height:64px}}
+@media (prefers-reduced-motion:reduce){.js .logo-dot,.logo:hover .logo-dot{animation:none}}
+
+/* footer credit: JNPR wordmark linking to jnpr-club.com */
+.credit-logo{display:inline-flex;align-items:center;vertical-align:middle;margin-right:var(--s1);opacity:.9;transition:opacity .3s var(--ease)}
+.credit-logo:hover{opacity:1}
+.credit-logo img{height:14px;width:auto}
+/* footer logo: same period animation, played when the footer comes into view */
+.footer-logo.logo-anim{display:block;height:auto;aspect-ratio:1;color:#F5F5F5;overflow:visible}
+.js .footer-logo .logo-dot{animation:none}
+.js .footer-logo .logo-glow{animation:none}
+.js .footer-logo.play .logo-dot{animation:dotShrink 1.3s cubic-bezier(.34,1.45,.5,1) .2s both,dotColor 2.6s ease .2s both}
+.js .footer-logo.play .logo-glow{animation:dotGlow 2.6s ease .2s both}
+.js .footer-logo:not(.play) .logo-dot{opacity:0}
+.js .footer-logo.play:hover .logo-dot{animation:dotPulse .9s cubic-bezier(.34,1.5,.5,1) both,dotColor 1.6s ease both}
+.js .footer-logo.play:hover .logo-glow{animation:dotGlow 1.6s ease both}
+@media (prefers-reduced-motion:reduce){.js .footer-logo:not(.play) .logo-dot{opacity:1}.js .footer-logo.play .logo-dot,.js .footer-logo.play .logo-glow{animation:none}}
+
+/* ===== Look inside: first five pages (viewer like Enkuadre, in the site style) ===== */
+.inside{padding:var(--s4) 0 var(--s4)}
+.ins-head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s3);flex-wrap:wrap}
+.ins-head .sec-title{margin-bottom:var(--s3)}
+.ins-tabs{display:flex;gap:4px;padding:4px;border-radius:var(--pill);background:rgba(0,1,241,.07);margin-bottom:var(--s3)}
+.ins-tab{min-height:40px;padding:8px 24px;border:0;border-radius:var(--pill);background:transparent;color:var(--blue);font:500 .95rem/1 var(--f-body);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .3s var(--ease),color .3s var(--ease)}
+.ins-tab.on{background:var(--blue);color:var(--white)}
+.ins-tab:focus,.ins-tab:focus-visible,.ins-arrow:focus,.ins-arrow:focus-visible,.ins-dot:focus,.ins-dot:focus-visible,.rev-arrow:focus,.rev-arrow:focus-visible{outline:none;box-shadow:none}
+.ins-card{background:#fff;border:1.5px solid rgba(0,1,241,.14);border-radius:24px;padding:var(--s6) var(--s4) var(--s4);text-align:center;overflow:hidden}
+.ins-stage{display:flex;align-items:center;justify-content:center;gap:var(--s5)}
+.ins-frame{position:relative;transition:all .6s var(--ease)}
+.ins-screen{position:relative;overflow:hidden}
+.ins-page{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:translateX(0);pointer-events:none}
+.ins-page.on{position:relative;opacity:1;pointer-events:auto}
+.ins-page.in-r{animation:insInR .6s var(--ease) both}.ins-page.in-l{animation:insInL .6s var(--ease) both}
+.ins-page.out-l{animation:insOutL .6s var(--ease) both}.ins-page.out-r{animation:insOutR .6s var(--ease) both}
+@keyframes insInR{from{opacity:0;transform:translateX(18%)}to{opacity:1;transform:none}}
+@keyframes insInL{from{opacity:0;transform:translateX(-18%)}to{opacity:1;transform:none}}
+@keyframes insOutL{from{opacity:1;transform:none}to{opacity:0;transform:translateX(-18%)}}
+@keyframes insOutR{from{opacity:1;transform:none}to{opacity:0;transform:translateX(18%)}}
+/* Kindle: dark device, rounded, screen inset */
+.ins-box[data-mode=kindle] .ins-frame{width:300px;padding:22px 20px 44px;background:#16161a;border-radius:28px;box-shadow:0 32px 64px rgba(0,0,60,.28),inset 0 0 0 2px #2a2a30}
+.ins-box[data-mode=kindle] .ins-screen{border-radius:6px;background:#f4f2ee;aspect-ratio:4/5}
+.ins-box[data-mode=kindle] .ins-page{filter:grayscale(1) contrast(1.05);mix-blend-mode:multiply}
+/* Print: the page itself, with a soft paper shadow */
+.ins-box[data-mode=print] .ins-frame{width:380px;padding:0;background:none;border-radius:4px;box-shadow:0 24px 56px rgba(0,1,241,.18),0 2px 6px rgba(0,0,60,.08)}
+.ins-box[data-mode=print] .ins-screen{border-radius:4px;aspect-ratio:4/5;background:#fff}
+.ins-dots{display:flex;justify-content:center;gap:8px;margin:var(--s4) 0 var(--s2)}
+.ins-dot{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:rgba(0,1,241,.2);cursor:pointer;transition:background .3s var(--ease),transform .3s var(--ease)}
+.ins-dot.on{background:var(--blue);transform:scale(1.25)}
+.ins-cap{margin:0;font-size:.95rem;line-height:1.5}
+.ins-num{opacity:.6;font-size:.88rem}
+.ins-box[data-mode=kindle] .ins-cap-p,.ins-box[data-mode=print] .ins-cap-k{display:none}
+.store-look{display:inline-block;margin-top:var(--s2);font-weight:600;font-size:.95rem;color:var(--blue);text-underline-offset:3px}
+@media (max-width:640px){
+  .ins-head{display:block}.ins-tabs{display:inline-flex}
+  .ins-card{padding:var(--s4) var(--s2) var(--s3);border-radius:20px}
+  .ins-stage{gap:var(--s1)}
+  .ins-arrow{width:40px;height:40px;flex:none}
+  .ins-box[data-mode=kindle] .ins-frame{width:min(240px,62vw);padding:16px 14px 32px;border-radius:22px}
+  .ins-box[data-mode=print] .ins-frame{width:min(260px,64vw)}
+}
+@media (prefers-reduced-motion:reduce){.ins-page.in-r,.ins-page.in-l,.ins-page.out-l,.ins-page.out-r{animation:none}}
+@media (max-width:980px){.feature-grid{gap:var(--s4)}}
+/* the cover is 6x9: show it whole, centred, in colour */
+.ins-page:first-child{object-fit:contain;background:#f4f2ee}
+.ins-box[data-mode=kindle] .ins-page:first-child{filter:none;mix-blend-mode:normal}
+.ins-box[data-mode=print] .ins-page:first-child{background:#fff;padding:8%}
+/* cover fills the screen: brand blue on the sides */
+.ins-page:first-child,.ins-box[data-mode=print] .ins-page:first-child{background:var(--blue);padding:0}
+/* viewer layout: arrows beside the page on desktop; on mobile under it, with the dots between them */
+.ins-stage{display:grid;grid-template-columns:48px auto 48px;grid-template-areas:"p f n" ". d .";column-gap:var(--s5);row-gap:var(--s4);justify-content:center;align-items:center}
+.ins-frame{grid-area:f}
+.ins-arrow[data-step="-1"]{grid-area:p}.ins-arrow[data-step="1"]{grid-area:n}
+.ins-dots{grid-area:d;margin:0}
+.ins-cap{margin-top:var(--s2)}
+@media (max-width:640px){
+  .ins-stage{grid-template-columns:40px 1fr 40px;grid-template-areas:"f f f" "p d n";column-gap:var(--s1);row-gap:var(--s3)}
+  .ins-frame{justify-self:center}
+  .ins-box[data-mode=kindle] .ins-frame{width:min(280px,76vw)}
+  .ins-box[data-mode=print] .ins-frame{width:min(290px,78vw)}
+}
+.reviews{scroll-margin-top:96px}
+/* viewer CTAs (home): centred under the card, same width, first one filled */
+.inside .btns{justify-content:center;margin-top:var(--s4)}
+.inside .btns .btn{min-width:216px}
+.inside .btns .btn:first-child{background:var(--blue);color:var(--white);border-color:var(--blue)}
+.inside .btns .btn:first-child:hover{box-shadow:0 0 36px 4px rgba(0,1,241,.35)}
+@media (max-width:640px){.inside .btns{flex-direction:column;align-items:stretch}.inside .btns .btn{width:100%}}
+.hero .btns .btn{min-height:40px;padding:10px 28px;border-width:1px;font-weight:400}
+/* viewer CTAs: same slim weight as the hero button */
+.inside .btns .btn{min-height:40px;padding:10px 28px;border-width:1px;font-weight:400}
+.inside{padding:var(--s10) 0}
+.book .inside,.store + .inside{padding:var(--s4) 0}
+.inside + .feature{padding-top:var(--s1)}.inside:has(+ .feature){padding-bottom:var(--s4)}
+
+/* ===== Look inside, two columns on desktop: text + tabs + CTAs left, the device right ===== */
+.ins-box{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s8);align-items:center}
+.ins-side{text-align:left}
+.ins-side .sec-title{margin-bottom:var(--s3)}
+.ins-side .ins-tabs{display:inline-flex;margin-bottom:var(--s3)}
+.ins-side .ins-cap{margin:0}
+.ins-side .btns{justify-content:flex-start;margin-top:var(--s5)}
+.ins-card{padding:var(--s6) var(--s4)}
+@media (max-width:980px){
+  .ins-box{grid-template-columns:1fr;gap:var(--s3)}
+  .ins-side{display:contents}
+  .ins-side .sec-title{order:1;margin-bottom:0}.ins-side .ins-tabs{order:2;justify-self:start;margin:0}
+  .ins-card{order:3}.ins-side .ins-cap{order:4;text-align:center}.ins-side .btns{order:5;justify-content:center;margin-top:var(--s1)}
+}
+@media (min-width:981px){.ins-side .btns{flex-wrap:nowrap}.ins-side .btns .btn{min-width:0;padding:10px 24px}}
+.ins-box.wrap{width:100%;margin-left:auto;margin-right:auto}
+/* text column flush with the card: title at its top, CTAs at its bottom */
+@media (min-width:981px){
+  .ins-box{align-items:stretch}
+  .ins-side{display:flex;flex-direction:column;align-items:flex-start}
+  .ins-side .sec-title{margin-top:-.08em;line-height:1}
+  .ins-side .btns{margin-top:auto;margin-bottom:0}
+}
+/* «A simpler way to eat»: title starts at the top edge of the photo (desktop) */
+@media (min-width:981px){.feature-grid{align-items:start}.feature-grid h2{margin-top:-.1em;line-height:1}}
+.articles > .wrap > .btns,.articles .btns:last-child{justify-content:center;width:100%}
+/* Look inside: CTAs always visible inside the card, under the dots; tighter card */
+.ins-card .btns{justify-content:center;gap:var(--s2);margin-top:var(--s3)}
+.ins-card .btns .btn{min-height:40px;padding:10px 28px;border-width:1px;font-weight:400}
+@media (min-width:981px){
+  .ins-card{padding:var(--s4)}
+  .ins-stage{row-gap:var(--s2)}
+  .ins-side{justify-content:center}
+  .ins-card .btns{flex-wrap:nowrap}
+}
+@media (max-width:980px){.ins-side .ins-tabs{order:2}.ins-side .ins-cap{order:3;text-align:left}.ins-card{order:4}}
+@media (max-width:640px){.ins-card .btns{flex-direction:column;align-items:stretch;gap:var(--s1)}.ins-card .btns .btn{width:100%}}
+/* reviews carousel: horizontal only, no stray vertical scroll or page bounce */
+.rev-grid{overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
