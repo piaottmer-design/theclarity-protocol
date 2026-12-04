@@ -158,8 +158,11 @@
     f.querySelector('.cur').textContent = i + 1;
     f.querySelector('.bar').style.width = ((i + 1) / n * 100) + '%';
     var topic = val('topic'), writing = topic === 'writing', msg = f.message;
-    f.querySelector('.only-writing').hidden = !writing;
-    msg.placeholder = writing ? msg.dataset.phWriting : topic === 'waitlist' ? msg.dataset.phWaitlist : msg.dataset.ph;
+    var ow = f.querySelector('.only-writing'); if (ow) ow.hidden = !writing;
+    if (msg.dataset.ph) msg.placeholder = writing ? msg.dataset.phWriting : topic === 'waitlist' ? msg.dataset.phWaitlist : msg.dataset.ph;
+    var wl = topic === 'waitlist', cw = f.querySelector('.consent-waitlist');
+    if (cw) { cw.hidden = !wl; f.querySelector('.consent').hidden = wl; }
+    send.textContent = wl ? f.dataset.sendWaitlist : f.dataset.send;
   }
   function ok() {
     var s = steps[i];
@@ -185,15 +188,15 @@
     var data = {
       access_key: f.dataset.key, subject: 'New message: ' + topicLabel, from_name: f.name.value.trim(),
       Name: f.name.value.trim(), email: f.email.value.trim(), Topic: topicLabel,
-      Needs: vals('types').join(', ') || '-', Brand: (f.brand.value || '').trim() || '-', Message: f.message.value.trim() || '-'
+      Needs: vals('types').join(', ') || '-', Brand: (f.brand && f.brand.value || '').trim() || '-', Message: f.message.value.trim() || '-'
     };
     var label = send.textContent; send.disabled = true; send.textContent = f.dataset.sending;
     fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         if (!j.success) throw 0;
-        f.hidden = true; f.parentElement.querySelector('.flow-done').hidden = false;
-        document.dispatchEvent(new CustomEvent('tcp:form-sent', { detail: { topic: val('topic') } }));
+        f.hidden = true; f.parentElement.querySelector(val('topic') === 'waitlist' ? '.flow-done-waitlist' : '.flow-done:not(.flow-done-waitlist)').hidden = false;
+        document.dispatchEvent(new CustomEvent('tcp:form-sent', { detail: { topic: val('topic'), placement: f.dataset.placement || 'contact' } }));
       })
       .catch(function () { alert(f.dataset.error); })
       .then(function () { send.disabled = false; send.textContent = label; });
