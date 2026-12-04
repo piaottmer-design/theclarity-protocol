@@ -196,6 +196,8 @@ def s_articles(s, articles):
 </section>'''
 
 
+
+
 def s_services(s):
     items = "".join(f'<div class="svc reveal"><h3>{E(i["title"])}</h3><p>{E(i["text"])}</p>{buttons([i["button"]], "btn btn-light") if i.get("button") else ""}</div>' for i in s["items"])
     sec_btn = buttons([s["button"]], "btn btn-light") if s.get("button") else ""
@@ -278,6 +280,37 @@ def s_contact(s):
                   f'<textarea class="fi" name="message" rows="5" data-ph="{E(f["message"])}" data-ph-writing="{E(f["message_writing"])}" data-ph-waitlist="{E(f["message_waitlist"])}" placeholder="{E(f["message"])}"></textarea>'),
         (f["s3"], f'<input class="fi" type="text" name="name" placeholder="{E(f["name"])}" autocomplete="name" required>'
                   f'<input class="fi" type="email" name="email" placeholder="{E(f["email"])}" autocomplete="email" required>'
+                  f'<p class="small consent">{f["consent"]}</p><p class="small consent-waitlist" hidden>{f["consent_waitlist"]}</p>'),
+    ]
+    n = len(steps)
+    body = "".join(f'<fieldset class="step" data-step="{i}"{"" if i == 0 else " hidden"}><legend class="step-t">{E(t)}</legend>{h}</fieldset>' for i, (t, h) in enumerate(steps))
+    return f'''<section class="contact {theme(s)}">
+  <div class="wrap contact-grid">
+    <div><h1 class="display">{E(s["title"])}</h1><p class="lead">{E(s["intro"])}</p></div>
+    <div class="flow-wrap">
+      <form class="flow" id="flow-form" data-clarity-mask="true" novalidate data-key="{E(key)}" data-sending="{E(f["sending"])}" data-error="{E(f["error"])}" data-send="{E(f["send"])}" data-send-waitlist="{E(f["send_waitlist"])}">
+        <div class="prog"><span class="lbl">{E(f["step"])} <b class="cur">1</b> {E(f["of"])} {n}</span><i><b class="bar"></b></i></div>
+        {body}
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="flow-nav"><button type="button" class="back btn btn-blue" hidden>{E(f["back"])}</button><button type="button" class="next btn btn-blue">{E(f["next"])}</button><button type="submit" class="send btn btn-blue" hidden>{E(f["send"])}</button></div>
+      </form>
+      <div class="flow-done" hidden><h2 class="h2">{E(f["thanks_title"])}</h2><p>{E(f["thanks_text"])}</p></div>
+      <div class="flow-done flow-done-waitlist" hidden><h2 class="h2">{E(f["thanks_title_waitlist"])}</h2><p>{E(f["thanks_text_waitlist"])}</p></div>
+    </div>
+  </div>
+</section>'''
+
+
+def s_waitlist_flow(s):
+    """Waitlist as its own page, same look and behaviour as the contact flow (site.js #flow-form):
+    1 what they'd like to work on (optional) · 2 name + email. Same Web3Forms key, so it lands in the same inbox."""
+    f = s["flow"]
+    key = SITE["form"]["web3forms_access_key"]
+    steps = [
+        (f["s1"], f'<label class="opt" hidden><input type="radio" name="topic" value="waitlist" checked><span>{E(f["topic_label"])}</span></label>'
+                  f'<textarea class="fi" name="message" rows="5" placeholder="{E(f["message"])}"></textarea>'),
+        (f["s2"], f'<input class="fi" type="text" name="name" placeholder="{E(f["name"])}" autocomplete="name" required>'
+                  f'<input class="fi" type="email" name="email" placeholder="{E(f["email"])}" autocomplete="email" required>'
                   f'<p class="small consent">{f["consent"]}</p>'),
     ]
     n = len(steps)
@@ -286,13 +319,13 @@ def s_contact(s):
   <div class="wrap contact-grid">
     <div><h1 class="display">{E(s["title"])}</h1><p class="lead">{E(s["intro"])}</p></div>
     <div class="flow-wrap">
-      <form class="flow" id="flow-form" data-clarity-mask="true" novalidate data-key="{E(key)}" data-sending="{E(f["sending"])}" data-error="{E(f["error"])}">
+      <form class="flow" id="flow-form" data-clarity-mask="true" novalidate data-key="{E(key)}" data-sending="{E(f["sending"])}" data-error="{E(f["error"])}" data-send="{E(f["send"])}" data-send-waitlist="{E(f["send"])}" data-placement="{E(s.get("placement", ""))}">
         <div class="prog"><span class="lbl">{E(f["step"])} <b class="cur">1</b> {E(f["of"])} {n}</span><i><b class="bar"></b></i></div>
         {body}
         <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="flow-nav"><button type="button" class="back btn btn-blue" hidden>{E(f["back"])}</button><button type="button" class="next btn btn-blue">{E(f["next"])}</button><button type="submit" class="send btn btn-blue" hidden>{E(f["send"])}</button></div>
       </form>
-      <div class="flow-done" hidden><h2 class="h2">{E(f["thanks_title"])}</h2><p>{E(f["thanks_text"])}</p></div>
+      <div class="flow-done flow-done-waitlist" hidden><h2 class="h2">{E(f["thanks_title"])}</h2><p>{E(f["thanks_text"])}</p></div>
     </div>
   </div>
 </section>'''
@@ -472,7 +505,7 @@ def s_store(s):
     <div class="store-info">
       <h1 class="display">{E(s["title"])}</h1>
       <p class="store-sub">{E(s["sub"])}</p>
-      <p class="store-by">{E(s["by"])}</p>
+      <p class="store-by">{E(s["by"])}{(f'<span class="store-credit">{E(s["credit"]["text"])} <a href="{E(s["credit"]["href"])}" target="_blank" rel="noopener" data-event="credit_click">{E(s["credit"]["name"])}</a></span>') if s.get("credit") else ""}</p>
       <p class="store-text">{E(s["text"])}</p>
       <p class="store-choose">{E(s["choose"])}</p>
       <div class="fmts">{"".join(tiles)}</div>
@@ -536,7 +569,7 @@ def s_inside(s):
 RENDER = {"hero": s_hero, "marquee": s_marquee, "split": s_split, "cards": s_cards, "protocol": s_protocol,
           "feature": s_feature, "services": s_services, "cta": s_cta, "page-hero": s_page_hero,
           "products": s_products, "accordion": s_accordion, "founder": s_founder, "statement": s_statement,
-          "service": s_service, "contact": s_contact, "legal": s_legal, "trusted": s_trusted, "waitlist": s_waitlist, "store": s_store, "reviews": s_reviews, "inside": s_inside,
+          "service": s_service, "contact": s_contact, "legal": s_legal, "trusted": s_trusted, "waitlist": s_waitlist, "waitlist-flow": s_waitlist_flow, "store": s_store, "reviews": s_reviews, "inside": s_inside,
           "story": s_story, "pillars": s_pillars, "book3d": s_book3d, "days": s_days, "founder2": s_founder2, "finale": s_finale}
 
 
@@ -629,7 +662,7 @@ def json_ld(p):
                       "description": "Researched, fact-checked health and wellbeing writing in plain English, adapted to your brand's voice: articles and blog posts, newsletters, supplement and ingredient explainers, guides and recipes, editing and proofreading."})
     if p["file"] in ("index.html", "book.html"):
         graph.append({"@type": "Book", "name": "The Clarity Protocol: A Nutrition System for Productivity, Resilience & Longevity",
-                      "author": {"@id": SITE["url"] + "/#pia"}, "url": SITE["url"] + "/book.html", "image": SITE["url"] + "/assets/img/cover-front.jpg",
+                      "author": {"@id": SITE["url"] + "/#pia"}, "editor": {"@type": "Person", "name": "Mariana Ortega", "url": "https://jnpr-club.com", "jobTitle": "Editor and designer"}, "url": SITE["url"] + "/book.html", "image": SITE["url"] + "/assets/img/cover-front.jpg",
                       "description": "A practical guide to thinking clearly, sustaining energy and supporting long-term brain performance through simple, effective nutrition. By Pia Miriam.",
                       "inLanguage": "en-GB", "genre": "Health & Nutrition", "sameAs": ["https://www.goodreads.com/book/show/254942907", "https://www.goodreads.com/book/show/254932198"],
                       "workExample": [

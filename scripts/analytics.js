@@ -86,5 +86,5 @@
   // viewer, carousel and other widgets fire tcp:track with {name, params}; only sent after Accept
   document.addEventListener('tcp:track', function (ev) { var d = ev.detail || {}; if (d.name) track(d.name, d.params || {}); });
   // site.js fires this after the contact form is sent; only the chosen topic goes to Google, never name, email or message
-  document.addEventListener('tcp:form-sent', function (ev) { track('form_sent', { topic: (ev.detail && ev.detail.topic) || '' }); });
+  document.addEventListener('tcp:form-sent', function (ev) { track('form_sent', { topic: (ev.detail && ev.detail.topic) || '', placement: (ev.detail && ev.detail.placement) || 'contact' }); });
 })();
