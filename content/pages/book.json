@@ -38,7 +38,115 @@
           "cta": "Coming soon"
         }
       ],
-      "note": "All formats are sold on Amazon. Prices are set by Amazon and may change. As an Amazon Associate I earn from qualifying purchases."
+      "note": "All formats are sold on Amazon. Prices are set by Amazon and may change."
+    },
+    {
+      "type": "inside",
+      "_note": "First pages from the 03/12/2026 interior PDF (8x10). Page images live in assets/img/inside/.",
+      "title": "Look inside.",
+      "tabs": {
+        "kindle": "Kindle",
+        "print": "Print"
+      },
+      "captions": {
+        "kindle": "How it reads on Kindle or a reading app",
+        "print": "How the printed page looks"
+      },
+      "pages": [
+        {
+          "src": "assets/img/cover-front.jpg",
+          "alt": "The Clarity Protocol, front cover"
+        },
+        {
+          "src": "assets/img/inside/page-2.jpg",
+          "alt": "Table of contents"
+        },
+        {
+          "src": "assets/img/inside/page-3.jpg",
+          "alt": "Introduction, first page"
+        },
+        {
+          "src": "assets/img/inside/page-4.jpg",
+          "alt": "Introduction, second page"
+        },
+        {
+          "src": "assets/img/inside/page-5.jpg",
+          "alt": "The Problem"
+        }
+      ]
+    },
+    {
+      "type": "reviews",
+      "_note": "Copied verbatim from Amazon UK (pasted by Mariana 04/12/2026). Never edit a review's words; trim only with an ellipsis. Do not show these while the site uses Amazon affiliate links.",
+      "title": "What readers say.",
+      "source": "Amazon UK",
+      "cta": "Read all reviews on Amazon",
+      "href": "@amazon_reviews",
+      "items": [
+        {
+          "name": "Karla S",
+          "date": "16 Sep 2026",
+          "verified": true,
+          "stars": 5,
+          "title": "I came away with so much more information than I initially looked for!",
+          "text": [
+            "I originally picked up The Clarity Protocol because I was specifically looking for information on how to support my brain health and reduce brain fog. I expected to get a few useful nutrition tips, but I actually came away with so much more valuable information than I expected. It explains the connection between nutrition, focus, energy and overall brain function in a way that feels easy to understand and practical to apply. I found myself learning things I had never really considered before and it definitely made me think differently about how much our everyday food choices can affect how we feel and function. A genuinely useful and insightful read."
+          ]
+        },
+        {
+          "name": "Maria",
+          "date": "11 Jul 2026",
+          "verified": false,
+          "stars": 5,
+          "title": "A game-changer for focus and daily energy",
+          "text": [
+            "I just finished The Clarity Protocol, and it’s incredible. As someone with a busy schedule, this guide to \"brain-first nutrition\" is exactly what I needed to boost my productivity and resilience.",
+            "It cuts out confusing health facts and focuses on realistic ways to stabilise blood sugar and fuel my mind. I also like that the approach is not a strict diet. There is no calorie counting or expensive supplements required. Highly recommended for any busy individual wanting to feel better without overhauling their whole life"
+          ]
+        },
+        {
+          "name": "Marian. S",
+          "date": "27 Jul 2026",
+          "verified": false,
+          "stars": 5,
+          "title": "A manual on how to live your best life through nutrition.",
+          "text": [
+            "At last. Something that makes actual real life sense, connecting the dots between my brain, nutrition and how it can impact not only my body, but my life/professional goals and aspirations - who knew?",
+            "Easy and enjoyable to read I don't feel preached to - just informed and empowered. I’m thankful to have realised the link between my aches and pains, which I just accepted as natural and the foods that are totally at the root of it.",
+            "I think this is a manual for the ordinary person who just wants to live their best life - so probably most people."
+          ]
+        },
+        {
+          "name": "Victoria ralph",
+          "date": "15 Jul 2026",
+          "verified": true,
+          "stars": 5,
+          "title": "A must for brain health and productivity",
+          "text": [
+            "I enjoyed how simplified this book made eating healthy for your brain. I suffer with brain fog a lot and the changes I have made since reading it have had a substantial impact on this and my overall productivity. It’s no jargon, budget friendly approach made it all very easy to process and integrate into my hectic schedule."
+          ]
+        },
+        {
+          "name": "Andrew Hudson",
+          "date": "5 Sep 2026",
+          "verified": true,
+          "stars": 5,
+          "title": "Practical, Clear and Easy to Follow",
+          "text": [
+            "A really accessible and well-written guide. It takes a potentially complicated subject and breaks it down into clear, practical advice that’s easy to understand and apply. Concise, informative and refreshingly straightforward. Definitely worth a read."
+          ]
+        },
+        {
+          "name": "athena",
+          "date": "1 Sep 2026",
+          "verified": true,
+          "stars": 5,
+          "title": "Tasty recipes and great insight",
+          "text": [
+            "A well thought out book, good knowledge with great insight. The recipes are especially easy to do and very tasty."
+          ]
+        }
+      ]
     }
   ]
 }

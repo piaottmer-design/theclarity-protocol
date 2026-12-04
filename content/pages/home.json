@@ -66,6 +66,55 @@
       "run": true
     },
     {
+      "type": "inside",
+      "_note": "First pages from the 03/12/2026 interior PDF (8x10). Page images live in assets/img/inside/.",
+      "title": "Look inside.",
+      "tabs": {
+        "kindle": "Kindle",
+        "print": "Print"
+      },
+      "captions": {
+        "kindle": "How it reads on Kindle or a reading app",
+        "print": "How the printed page looks"
+      },
+      "pages": [
+        {
+          "src": "assets/img/cover-front.jpg",
+          "alt": "The Clarity Protocol, front cover"
+        },
+        {
+          "src": "assets/img/inside/page-2.jpg",
+          "alt": "Table of contents"
+        },
+        {
+          "src": "assets/img/inside/page-3.jpg",
+          "alt": "Introduction, first page"
+        },
+        {
+          "src": "assets/img/inside/page-4.jpg",
+          "alt": "Introduction, second page"
+        },
+        {
+          "src": "assets/img/inside/page-5.jpg",
+          "alt": "The Problem"
+        }
+      ],
+      "buttons": [
+        {
+          "label": "Get the book",
+          "href": "book.html",
+          "event": "book_click",
+          "placement": "home_inside"
+        },
+        {
+          "label": "Read the reviews",
+          "href": "book.html#reviews",
+          "event": "book_click",
+          "placement": "home_inside_reviews"
+        }
+      ]
+    },
+    {
       "type": "feature",
       "theme": "cream",
       "title": "A simpler way to eat.",
