@@ -53,12 +53,15 @@ def img(src, alt, cls="", lazy=True):
 
 
 def accordion(items):
+    # stable id from the content, so the HTML is identical between builds
+    import hashlib
+    uid = hashlib.sha1("|".join(it.get("title", "") for it in items).encode()).hexdigest()[:8]
     out = []
     for i, it in enumerate(items):
         out.append(
-            f'<div class="acc-item"><h3><button class="acc-btn" aria-expanded="false" aria-controls="acc-{id(items)}-{i}">'
+            f'<div class="acc-item"><h3><button class="acc-btn" aria-expanded="false" aria-controls="acc-{uid}-{i}">'
             f'{E(it["title"])}<span class="acc-ico" aria-hidden="true"></span></button></h3>'
-            f'<div class="acc-body" id="acc-{id(items)}-{i}" hidden><p>{it["text"]}</p></div></div>')
+            f'<div class="acc-body" id="acc-{uid}-{i}" hidden><p>{it["text"]}</p></div></div>')
     return '<div class="acc">' + "".join(out) + "</div>"
 
 
@@ -649,8 +652,26 @@ def web_app_manifest():
 def seo_files(pages):
     urls = [SITE["url"] + "/" + ("" if p["file"] == "index.html" else p["file"].replace("index.html", ""))
             for p in pages if not p.get("noindex")]
+    # lastmod: the date a page's rendered HTML last really changed (cache-busting ?v= ignored),
+    # kept in content/lastmod.json so it only moves when the page itself changes.
+    import hashlib, datetime, re as _re
+    lm_path = ROOT / "content" / "lastmod.json"
+    lm = json.loads(lm_path.read_text()) if lm_path.exists() else {}
+    today = datetime.date.today().isoformat()
+    dates = []
+    for p in pages:
+        if p.get("noindex"):
+            continue
+        html = (DIST / p["file"]).read_text()
+        h = hashlib.sha1(_re.sub(r"\?v=[0-9a-f]+", "", html).encode()).hexdigest()[:12]
+        rec = lm.get(p["file"])
+        if not rec or rec.get("hash") != h:
+            rec = {"hash": h, "date": today}
+            lm[p["file"]] = rec
+        dates.append(rec["date"])
+    lm_path.write_text(json.dumps(lm, indent=2, sort_keys=True) + "\n")
     (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                                      + "".join(f"  <url><loc>{E(u)}</loc></url>\n" for u in urls) + "</urlset>\n")
+                                      + "".join(f"  <url><loc>{E(u)}</loc><lastmod>{d}</lastmod></url>\n" for u, d in zip(urls, dates)) + "</urlset>\n")
     # Everyone is welcome, AI search and answer engines included (Pia wants maximum visibility, 2026-11-29)
     bots = ["Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
             "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot", "Applebot-Extended", "DuckDuckBot", "CCBot", "Meta-ExternalAgent"]
