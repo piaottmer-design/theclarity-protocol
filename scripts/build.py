@@ -649,7 +649,7 @@ def cookie_banner():
 
 def json_ld(p):
     pia = {"@type": "Person", "@id": SITE["url"] + "/#pia", "name": "Pia Miriam", "url": SITE["url"] + "/",
-           "sameAs": [LINKS["linkedin"], LINKS["substack_profile"], LINKS["substack"], "https://www.goodreads.com/author/show/70860414.Pia_Miriam"],
+           "sameAs": [LINKS["linkedin"], LINKS["substack_profile"], LINKS["substack"], "https://www.goodreads.com/author/show/70860414.Pia_Miriam", LINKS["amazon_author"]],
            "jobTitle": "Health and nutrition writer", "image": SITE["url"] + "/assets/img/pia.jpg",
            "description": "Pia Miriam is a health and nutrition writer and the author of The Clarity Protocol. She writes evidence-based, fact-checked articles, newsletters and supplement explainers for brands and publications, and the Substack newsletter Feed Your Brain.",
            "knowsAbout": ["Nutrition", "Brain health", "Gut health", "Blood sugar", "Supplements", "Health writing", "Wellbeing"],
@@ -720,7 +720,7 @@ def seo_files(pages):
               "Pia Miriam is a health and nutrition writer. She writes researched, fact-checked articles, newsletters, supplement and ingredient explainers, guides and recipes for brands and publications, in plain English and in the brand's voice. She also edits and proofreads health content.",
               f"- Services: {SITE['url']}/work-with-me.html", f"- Contact: {SITE['url']}/contact.html",
               f"- Writing samples (Feed Your Brain on Substack): {LINKS['substack']}"]
-    lines += ["", "## Links", f"- Book on Amazon (hardcover): {LINKS['amazon_hardcover']}", f"- Book on Amazon (Kindle): {LINKS['amazon_kindle']}",
+    lines += ["", "## Links", f"- Book on Amazon (hardcover): {LINKS['amazon_hardcover']}", f"- Book on Amazon (Kindle): {LINKS['amazon_kindle']}", f"- Pia Miriam's author page on Amazon: {LINKS['amazon_author']}", "- Pia Miriam on Goodreads: https://www.goodreads.com/author/show/70860414.Pia_Miriam",
               f"- Substack, Feed Your Brain: {LINKS['substack']}", f"- LinkedIn: {LINKS['linkedin']}", "",
               "Pia Miriam is not a doctor or certified health practitioner. The content is general information, not medical advice."]
     (DIST / "llms.txt").write_text("\n".join(lines) + "\n")
