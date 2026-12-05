@@ -13,7 +13,7 @@
         {
           "h": "In short",
           "p": [
-            "This website uses Google Analytics and Microsoft Clarity only if you accept them in the cookie notice, to see how visitors find and use the site. We only receive the details you choose to send through the contact form, and we use them only to reply to you."
+            "This website uses Google Analytics and Microsoft Clarity to see how visitors find and use the site. Analytics cookies and Clarity are only used if you accept them in the cookie notice. We only receive the details you choose to send through the contact form, and we use them only to reply to you."
           ]
         },
         {
@@ -27,7 +27,7 @@
           "list": [
             "Contact form: your name, email address, the topic you choose and your message.",
           "Waitlist: your name, email address and, if you choose to add one, a short message about what you'd like to work on. We use them only to tell you when sessions open. You can ask to be removed at any time.",
-            "Analytics (only if you accept): Google Analytics records how the site is used: pages viewed, how you arrived (for example from Substack or Google), your approximate location (city level), your device and browser, and actions such as clicking a link to Amazon or Substack. If the contact form is sent, only the topic you chose is recorded, never your name, email or message.",
+            "Analytics: if you accept, Google Analytics records how the site is used: pages viewed, how you arrived (for example from Substack or Google), your approximate location (city level), your device and browser, and actions such as clicking a link to Amazon or Substack. If the contact form is sent, only the topic you chose is recorded, never your name, email or message. If you decline or make no choice, Google Analytics runs in consent mode: it sets no cookies and only receives anonymous, cookie-free signals (for example that a page was viewed or a link was clicked), which Google uses to estimate total visits. These signals do not identify you or your device.",
             "Microsoft Clarity (only if you accept): records clicks, scrolls and mouse movement, and builds anonymised replays of visits so we can see where the site is confusing. Anything typed into the contact form is hidden from Clarity.",
             "Technical data: our hosting provider automatically processes basic technical information (such as your IP address and browser type) to deliver the website securely. We do not use this to identify you."
           ]
@@ -43,7 +43,7 @@
           "h": "Who processes it",
           "p": [
             "The website is hosted by GitHub, Inc. (GitHub Pages), which may process basic technical data outside the UK under recognised safeguards such as the UK International Data Transfer Addendum and Standard Contractual Clauses. Contact form messages are delivered to our email by Web3Forms (web3forms.com), which processes them only to deliver them and may do so outside the UK.",
-            "If you accept analytics: Google Analytics is provided by Google Ireland Limited and Google LLC, and Microsoft Clarity by Microsoft Corporation (United States). Data may be processed in the United States under the EU–US Data Privacy Framework and its UK Extension. We have turned off Google signals and advertising features. See Google's privacy policy (policies.google.com/privacy) and Microsoft's privacy statement (privacy.microsoft.com/privacystatement).",
+            "Google Analytics is provided by Google Ireland Limited and Google LLC, and Microsoft Clarity by Microsoft Corporation (United States). Data may be processed in the United States under the EU–US Data Privacy Framework and its UK Extension. We have turned off Google signals and advertising features. See Google's privacy policy (policies.google.com/privacy) and Microsoft's privacy statement (privacy.microsoft.com/privacystatement).",
             "Links to Amazon, Substack and LinkedIn take you to those services, which have their own privacy policies. Amazon may set its own cookies once you are on its site."
           ]
         },
@@ -57,7 +57,7 @@
           "h": "Cookies",
           "p": [],
           "list": [
-            "If you press Decline, or make no choice, no analytics cookies are set and nothing is loaded from Google or Microsoft. Your choice is saved on your device (in your browser's local storage), not in a cookie.",
+            "If you press Decline, or make no choice, no analytics cookies are set and nothing is loaded from Microsoft. Google Analytics only receives the anonymous, cookie-free signals described above. Your choice is saved on your device (in your browser's local storage), not in a cookie.",
             "Google Analytics: _ga and _ga_… (up to 2 years), to tell visits apart.",
             "Microsoft Clarity: _clck (1 year) and _clsk (1 day), to link page views into one visit; CLID (1 year), to recognise a returning browser; ANONCHK (10 minutes), MR (7 days), MUID (1 year) and SM (session), set by Microsoft.",
             "You can change your mind at any time with the Cookie settings button at the bottom of every page. Pressing Decline removes these cookies."
