@@ -159,7 +159,7 @@
     f.querySelector('.bar').style.width = ((i + 1) / n * 100) + '%';
     var topic = val('topic'), writing = topic === 'writing', msg = f.message;
     var ow = f.querySelector('.only-writing'); if (ow) ow.hidden = !writing;
-    if (msg.dataset.ph) msg.placeholder = writing ? msg.dataset.phWriting : topic === 'waitlist' ? msg.dataset.phWaitlist : msg.dataset.ph;
+    if (msg.dataset.ph) { msg.placeholder = writing ? msg.dataset.phWriting : topic === 'waitlist' ? msg.dataset.phWaitlist : msg.dataset.ph; msg.setAttribute('aria-label', msg.placeholder); }
     var wl = topic === 'waitlist', cw = f.querySelector('.consent-waitlist');
     if (cw) { cw.hidden = !wl; f.querySelector('.consent').hidden = wl; }
     send.textContent = wl ? f.dataset.sendWaitlist : f.dataset.send;

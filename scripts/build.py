@@ -24,6 +24,19 @@ def href(h):
     return LINKS.get(h[1:], "#") if h and h.startswith("@") else h
 
 
+
+NEW_TAB = " (opens in a new tab)"
+
+
+def new_tab_notice(html):
+    """WCAG 3.2.5: every link that opens a new tab says so to screen readers (hidden text, no visual change)."""
+    def fix(m):
+        tag, inner = m.group(1), m.group(2)
+        if 'aria-label="' in tag:
+            return re.sub(r'aria-label="([^"]*)"', lambda a: f'aria-label="{a.group(1)}{NEW_TAB}"', tag, 1) + inner + "</a>"
+        return f'{tag}{inner}<span class="vh">{NEW_TAB}</span></a>'
+    return re.sub(r'(<a\b[^>]*target="_blank"[^>]*>)(.*?)</a>', fix, html, flags=re.S)
+
 def button(b, cls="btn"):
     if not b:
         return ""
@@ -276,10 +289,10 @@ def s_contact(s):
     steps = [
         (f["s1"], f'<div class="opts">{topics}</div>'),
         (f["s2"], f'<div class="only-writing"><p class="sub">{E(f["types_label"])}</p><div class="chips">{types}</div>'
-                  f'<input class="fi" type="text" name="brand" placeholder="{E(f["brand"])}" autocomplete="organization"></div>'
-                  f'<textarea class="fi" name="message" rows="5" data-ph="{E(f["message"])}" data-ph-writing="{E(f["message_writing"])}" data-ph-waitlist="{E(f["message_waitlist"])}" placeholder="{E(f["message"])}"></textarea>'),
-        (f["s3"], f'<input class="fi" type="text" name="name" placeholder="{E(f["name"])}" autocomplete="name" required>'
-                  f'<input class="fi" type="email" name="email" placeholder="{E(f["email"])}" autocomplete="email" required>'
+                  f'<input class="fi" type="text" name="brand" aria-label="{E(f["brand"])}" placeholder="{E(f["brand"])}" autocomplete="organization"></div>'
+                  f'<textarea class="fi" name="message" rows="5" data-ph="{E(f["message"])}" data-ph-writing="{E(f["message_writing"])}" data-ph-waitlist="{E(f["message_waitlist"])}" aria-label="{E(f["message"])}" placeholder="{E(f["message"])}"></textarea>'),
+        (f["s3"], f'<input class="fi" type="text" name="name" aria-label="{E(f["name"])}" placeholder="{E(f["name"])}" autocomplete="name" required>'
+                  f'<input class="fi" type="email" name="email" aria-label="{E(f["email"])}" placeholder="{E(f["email"])}" autocomplete="email" required>'
                   f'<p class="small consent">{f["consent"]}</p><p class="small consent-waitlist" hidden>{f["consent_waitlist"]}</p>'),
     ]
     n = len(steps)
@@ -308,9 +321,9 @@ def s_waitlist_flow(s):
     key = SITE["form"]["web3forms_access_key"]
     steps = [
         (f["s1"], f'<label class="opt" hidden><input type="radio" name="topic" value="waitlist" checked><span>{E(f["topic_label"])}</span></label>'
-                  f'<textarea class="fi" name="message" rows="5" placeholder="{E(f["message"])}"></textarea>'),
-        (f["s2"], f'<input class="fi" type="text" name="name" placeholder="{E(f["name"])}" autocomplete="name" required>'
-                  f'<input class="fi" type="email" name="email" placeholder="{E(f["email"])}" autocomplete="email" required>'
+                  f'<textarea class="fi" name="message" rows="5" aria-label="{E(f["message"])}" placeholder="{E(f["message"])}"></textarea>'),
+        (f["s2"], f'<input class="fi" type="text" name="name" aria-label="{E(f["name"])}" placeholder="{E(f["name"])}" autocomplete="name" required>'
+                  f'<input class="fi" type="email" name="email" aria-label="{E(f["email"])}" placeholder="{E(f["email"])}" autocomplete="email" required>'
                   f'<p class="small consent">{f["consent"]}</p>'),
     ]
     n = len(steps)
@@ -831,7 +844,7 @@ def main():
         pages.append(p)
         out = DIST / p["file"]
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(page(p, articles))
+        out.write_text(new_tab_notice(page(p, articles)))
         print("  built", p["file"])
     seo_files([p for p in pages if p["file"] != "404.html"])
     web_app_manifest()
