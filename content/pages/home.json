@@ -168,18 +168,6 @@
           }
         }
       ]
-    },
-    {
-      "type": "cta",
-      "theme": "cream",
-      "title": "Products I trust.",
-      "text": "The products I use in my own kitchen and daily routine, in one place, with a short note on why I chose each one.",
-      "buttons": [
-        {
-          "label": "See the products",
-          "href": "products.html"
-        }
-      ]
     }
   ]
 }
