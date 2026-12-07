@@ -19,7 +19,8 @@
           "placement": "home_hero"
         }
       ],
-      "run": true
+      "run": true,
+      "lead": "Brain-first nutrition. The book by Pia Miriam."
     },
     {
       "type": "split",
