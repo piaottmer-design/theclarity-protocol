@@ -66,10 +66,10 @@
     "clarity_id": "zldywcvkyp"
   },
   "cookie": {
-    "text": "I'd like to use Google Analytics and Microsoft Clarity to see how visitors use this site (pages, clicks and scrolls, with anything you type hidden). Cookies and Clarity only run if you accept. Without it, Google only gets anonymous visit counts, with no cookies.",
+    "text": "I'd like to use Google Analytics and Microsoft Clarity, which records visits, to improve this site. Cookies only run if you accept. If you decline, Google only gets anonymous counts.",
     "accept": "Accept",
     "decline": "Decline",
     "settings": "Cookie settings",
-    "text_ga_only": "I'd like to use Google Analytics to see how visitors find and use this site. Its cookies only run if you accept. Without it, Google only gets anonymous visit counts, with no cookies."
+    "text_ga_only": "I'd like to use Google Analytics to improve this site. Cookies only run if you accept. If you decline, Google only gets anonymous counts."
   }
 }
