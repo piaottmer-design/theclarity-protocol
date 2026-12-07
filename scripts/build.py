@@ -122,6 +122,7 @@ def s_hero(s):
   <div class="wrap hero-inner">
     <p class="hero-kicker">{E(s["kicker"])}</p>
     <h1 class="hero-title" aria-label="{E(l1)} {E(l2)}"><span class="l1">{E(l1)}</span><span class="l2">{E(l2)}</span></h1>
+    {f'<p class="hero-lead">{E(s["lead"])}</p>' if s.get("lead") else ""}
     {buttons(s["buttons"], "btn btn-light")}
   </div>
   {mqhtml}
@@ -838,6 +839,10 @@ def main():
     for f in ["CNAME", "favicon.ico", "googlef8ef468d9926e8e1.html"] + [x.name for x in ROOT.glob("*.txt") if len(x.stem) == 32]:
         if (ROOT / f).exists():
             shutil.copy(ROOT / f, DIST / f)
+    # 07/12: old links (Substack profile) point to /join-the-waitlist; send them to the real page
+    for old, new in {"join-the-waitlist": "/waitlist.html"}.items():
+        (DIST / old).mkdir(parents=True, exist_ok=True)
+        (DIST / old / "index.html").write_text(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Join the waitlist | The Clarity Protocol</title><meta name="robots" content="noindex"><link rel="canonical" href="{SITE["url"]}{new}"><meta http-equiv="refresh" content="0; url={new}"></head><body><p><a href="{new}">Join the waitlist</a></p></body></html>\n')
     pages = []
     for pf in sorted((CONTENT / "pages").glob("*.json")):
         p = json.loads(pf.read_text())
