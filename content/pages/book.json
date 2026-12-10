@@ -117,8 +117,25 @@
           "text": [
             "A well thought out book, good knowledge with great insight. The recipes are especially easy to do and very tasty."
           ]
+        },
+        {
+          "_note": "Mariana's own review, copied verbatim from Goodreads (posted 10/12/2026 with disclosure). Always shown with her role.",
+          "name": "Mariana Ortega",
+          "href": "@jnpr",
+          "date": "10 Dec 2026",
+          "stars": 5,
+          "title": "Healthy recipes that actually taste good",
+          "source": "Editor & designer of the book · Goodreads",
+          "link": "https://www.goodreads.com/review/show/9170041544",
+          "text": [
+            "What I love most about this book is the recipes. They're healthy, but they never stop being delicious, and they're simple to make. You don't feel like you're on a diet.",
+            "As someone who lives with anxiety, I've brought this way of eating into my daily routine, and it helps me stay calm. The book explains clearly how food affects your mood, focus and energy, without complicated rules or calorie counting. You know exactly what to put on your plate. I keep coming back to it.",
+            "Disclosure: I edited and designed this book."
+          ]
         }
-      ]
+      ],
+      "cta2": "Read it already? Leave a review on Goodreads",
+      "cta2_href": "@goodreads_book"
     },
     {
       "type": "inside",
