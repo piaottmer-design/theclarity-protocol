@@ -431,7 +431,7 @@ main>.marquee:first-child{padding-top:120px}
 .finale{padding:var(--s12) 0}
 .finale-title{font-size:clamp(3rem,9vw,8rem);line-height:.95;letter-spacing:-.05em;display:flex;flex-direction:column;margin-bottom:var(--s6)}
 
-.btn-big{min-height:56px;padding:16px 48px;font-size:1.1rem;font-weight:600;background:var(--white);color:var(--blue)}
+.btn-big{min-height:56px;padding:16px 48px;font-size:1.1rem;font-weight:600;background:var(--white);color:var(--blue);border-color:var(--white)}
 .finale .card-alt{opacity:.8}
 
 /* night-section details */
