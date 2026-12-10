@@ -226,7 +226,7 @@ def s_cta(s):
     return f'''<section class="cta {theme(s)}">
   {'<div class="glow" aria-hidden="true"></div>' if light else ''}
   <div class="wrap {"cta-left" if s.get("left") else "center narrow"}">{kick(s)}<h2 class="display">{s["title"]}</h2><p class="lead">{E(s["text"])}</p>
-  {buttons(s["buttons"], "btn btn-light" if light else "btn btn-blue")}</div>
+  {buttons(s["buttons"], ("btn btn-big" if s.get("solid") else "btn btn-light") if light else "btn btn-blue")}</div>
 </section>'''
 
 
@@ -316,12 +316,12 @@ def s_contact(s):
 
 
 def s_waitlist_flow(s):
-    """Waitlist as its own page, same look and behaviour as the contact flow (site.js #flow-form):
+    """Waitlist (or pre-order list, topic "preorder") as its own page, same look and behaviour as the contact flow (site.js #flow-form):
     1 what they'd like to work on (optional) · 2 name + email. Same Web3Forms key, so it lands in the same inbox."""
     f = s["flow"]
     key = SITE["form"]["web3forms_access_key"]
     steps = [
-        (f["s1"], f'<label class="opt" hidden><input type="radio" name="topic" value="waitlist" checked><span>{E(f["topic_label"])}</span></label>'
+        (f["s1"], f'<label class="opt" hidden><input type="radio" name="topic" value="{E(s.get("topic", "waitlist"))}" checked><span>{E(f["topic_label"])}</span></label>'
                   f'<textarea class="fi" name="message" rows="5" aria-label="{E(f["message"])}" placeholder="{E(f["message"])}"></textarea>'),
         (f["s2"], f'<input class="fi" type="text" name="name" aria-label="{E(f["name"])}" placeholder="{E(f["name"])}" autocomplete="name" required>'
                   f'<input class="fi" type="email" name="email" aria-label="{E(f["email"])}" placeholder="{E(f["email"])}" autocomplete="email" required>'
@@ -507,7 +507,12 @@ def s_store(s):
     for f in s["formats"]:
         inner = (f'<span class="fmt-name">{E(f["name"])}</span><span class="fmt-spec">{E(f["spec"])}</span>'
                  f'<span class="fmt-price">{E(f["price"])}</span>')
-        if f.get("href"):
+        if f.get("page"):
+            # same-site page (e.g. the paperback pre-order list): same tile, no new tab
+            tiles.append(f'<a class="fmt" href="{E(f["page"])}" data-event="{E(f.get("event", "preorder_click"))}" '
+                         f'data-format="{E(f["id"])}" data-placement="{E(s.get("placement", "book_page"))}" aria-label="{E(f["name"])}, {E(f["price"])}: {E(f["cta"])}">{inner}'
+                         f'<span class="fmt-cta">{E(f["cta"])}</span></a>')
+        elif f.get("href"):
             tiles.append(f'<a class="fmt" href="{E(href(f["href"]))}" target="_blank" rel="noopener sponsored" data-event="amazon_click" '
                          f'data-format="{E(f["id"])}" data-placement="{E(s.get("placement", "book_page"))}" aria-label="{E(f["name"])}, {E(f["price"])}: {E(f["cta"])}">{inner}'
                          f'<span class="fmt-cta">{E(f["cta"])}</span></a>')

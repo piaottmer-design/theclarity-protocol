@@ -167,7 +167,7 @@
   function ok() {
     var s = steps[i];
     if (i === 0 && !val('topic')) { bad(s.querySelector('.opts')); return false; }
-    if (i === 1 && ['writing', 'waitlist'].indexOf(val('topic')) < 0 && !f.message.value.trim()) { bad(f.message); f.message.focus(); return false; }
+    if (i === 1 && ['writing', 'waitlist', 'preorder'].indexOf(val('topic')) < 0 && !f.message.value.trim()) { bad(f.message); f.message.focus(); return false; }
     if (i === n - 1) {
       if (!f.name.value.trim()) { bad(f.name); f.name.focus(); return false; }
       if (!/^\S+@\S+\.\S+$/.test(f.email.value.trim())) { bad(f.email); f.email.focus(); return false; }
@@ -195,7 +195,7 @@
       .then(function (r) { return r.json(); })
       .then(function (j) {
         if (!j.success) throw 0;
-        f.hidden = true; f.parentElement.querySelector(val('topic') === 'waitlist' ? '.flow-done-waitlist' : '.flow-done:not(.flow-done-waitlist)').hidden = false;
+        f.hidden = true; f.parentElement.querySelector(['waitlist', 'preorder'].indexOf(val('topic')) > -1 ? '.flow-done-waitlist' : '.flow-done:not(.flow-done-waitlist)').hidden = false;
         document.dispatchEvent(new CustomEvent('tcp:form-sent', { detail: { topic: val('topic'), placement: f.dataset.placement || 'contact' } }));
       })
       .catch(function () { alert(f.dataset.error); })
