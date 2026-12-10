@@ -976,3 +976,7 @@ main{background:var(--cream)}
 .nav-open .cookie{display:none}
 .cookie,.cookie p,.cookie .btn,.nav a,.ins-tab,.ins-cap-k,.ins-num,.article p,.read-btn,.store-by,.store-credit,.fmt-spec,.fmt-cta,.store-note,.rev p,.rev-body,.rev-more-btn,.rev-src,.prog,.date,.small-print p,.footer-bottom{font-size:1rem}
 .ins-num,.prog .lbl{opacity:.85}
+
+/* 10/12/2026 · Goodreads link under reviews + linked names/sources in cards */
+.rev-alt{text-align:center;margin:var(--s2) 0 0;font-size:1rem}.rev-alt a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}.rev-alt a:hover{text-decoration-thickness:2px}
+.rev-name a,.rev-src a{color:inherit;text-decoration:none;text-underline-offset:3px}.rev-name a:hover,.rev-src a:hover,.rev-name a:focus-visible,.rev-src a:focus-visible{text-decoration:underline}
