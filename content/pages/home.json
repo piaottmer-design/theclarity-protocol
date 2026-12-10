@@ -116,6 +116,21 @@
       ]
     },
     {
+      "type": "cta",
+      "theme": "blue",
+      "title": "The paperback is coming.",
+      "text": "A larger 8 × 10 edition of The Clarity Protocol. Join the pre-order list and I'll email you the day it's out.",
+      "buttons": [
+        {
+          "label": "Join the pre-order list",
+          "href": "preorder.html",
+          "event": "preorder_click",
+          "placement": "home_preorder"
+        }
+      ],
+      "solid": true
+    },
+    {
       "type": "feature",
       "theme": "cream",
       "title": "A simpler way to eat.",

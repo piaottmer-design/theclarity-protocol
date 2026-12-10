@@ -1,0 +1,34 @@
+{
+  "file": "preorder.html",
+  "noindex": true,
+  "title": "Pre-order List for the 8 × 10 Paperback | The Clarity Protocol",
+  "description": "Join the pre-order list for the larger 8 × 10 paperback edition of The Clarity Protocol by Pia Miriam and get an email the day it is out.",
+  "sections": [
+    {
+      "type": "waitlist-flow",
+      "topic": "preorder",
+      "theme": "cream",
+      "title": "Join the pre-order list",
+      "placement": "preorder_page",
+      "intro": "The larger 8 × 10 paperback edition of The Clarity Protocol is on its way. Leave your details and I'll email you the day it's out, so you can be one of the first to get it.",
+      "flow": {
+        "step": "Step",
+        "of": "of",
+        "back": "Back",
+        "next": "Next",
+        "send": "Join the list",
+        "sending": "Joining…",
+        "error": "Sorry, something went wrong. Please try again, or write to me on LinkedIn.",
+        "topic_label": "Pre-order list: 8 × 10 paperback",
+        "s1": "Anything you'd like to tell me?",
+        "message": "Optional. For example: which country you're in, or what you'd like the book to help you with…",
+        "s2": "Where can I email you?",
+        "name": "Name",
+        "email": "Email",
+        "consent": "I'll only use your details to email you when the paperback is out. See the <a href=\"privacy.html\">privacy notice</a>.",
+        "thanks_title": "You're on the list.",
+        "thanks_text": "I'll email you the day the 8 × 10 paperback is out."
+      }
+    }
+  ]
+}

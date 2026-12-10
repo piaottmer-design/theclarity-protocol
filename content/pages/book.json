@@ -1,7 +1,7 @@
 {
   "file": "book.html",
   "title": "The Clarity Protocol by Pia Miriam: Brain-First Nutrition Book",
-  "description": "The Clarity Protocol by Pia Miriam: a nutrition system for productivity, resilience and longevity. Hardcover and Kindle on Amazon.",
+  "description": "The Clarity Protocol by Pia Miriam: a nutrition system for productivity, resilience and longevity. Hardcover and Kindle on Amazon, 8 × 10 paperback coming soon.",
   "sections": [
     {
       "type": "store",
@@ -35,10 +35,12 @@
           "name": "Paperback",
           "spec": "8 × 10 in · larger format",
           "price": "Coming soon",
-          "cta": "Coming soon"
+          "cta": "Join the pre-order list",
+          "page": "preorder.html",
+          "event": "preorder_click"
         }
       ],
-      "note": "All formats are sold on Amazon. Prices are set by Amazon and may change.",
+      "note": "Hardcover and Kindle are sold on Amazon. Prices are set by Amazon and may change.",
       "credit": {
         "text": "Edited and designed by",
         "name": "Mariana Ortega",

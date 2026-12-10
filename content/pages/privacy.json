@@ -26,7 +26,8 @@
           "h": "What we collect",
           "list": [
             "Contact form: your name, email address, the topic you choose and your message.",
-          "Waitlist: your name, email address and, if you choose to add one, a short message about what you'd like to work on. We use them only to tell you when sessions open. You can ask to be removed at any time.",
+            "Waitlist: your name, email address and, if you choose to add one, a short message about what you'd like to work on. We use them only to tell you when sessions open. You can ask to be removed at any time.",
+            "Pre-order list: your name, email address and, if you choose to add one, a short message. We use them only to email you when the 8 × 10 paperback is out. You can ask to be removed at any time.",
             "Analytics: if you accept, Google Analytics records how the site is used: pages viewed, how you arrived (for example from Substack or Google), your approximate location (city level), your device and browser, and actions such as clicking a link to Amazon or Substack. If the contact form is sent, only the topic you chose is recorded, never your name, email or message. If you decline or make no choice, Google Analytics runs in consent mode: it sets no cookies and only receives anonymous, cookie-free signals (for example that a page was viewed or a link was clicked), which Google uses to estimate total visits. These signals do not identify you or your device.",
             "Microsoft Clarity (only if you accept): records clicks, scrolls and mouse movement, and builds anonymised replays of visits so we can see where the site is confusing. Anything typed into the contact form is hidden from Clarity.",
             "Technical data: our hosting provider automatically processes basic technical information (such as your IP address and browser type) to deliver the website securely. We do not use this to identify you."
