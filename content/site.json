@@ -30,7 +30,9 @@
     "substack_subscribe": "https://piamiriam.substack.com/subscribe",
     "linkedin": "https://www.linkedin.com/in/piamiriam",
     "linkedin_company": "https://www.linkedin.com/company/the-clarity-protocol-uk/",
-    "substack_profile": "https://substack.com/@piamiriam"
+    "substack_profile": "https://substack.com/@piamiriam",
+    "goodreads_book": "https://www.goodreads.com/book/show/254932198-the-clarity-protocol",
+    "jnpr": "https://jnpr-club.com"
   },
   "form": {
     "web3forms_access_key": "0ab3028e-4a58-476b-a84a-c57b9c6f55b4",
