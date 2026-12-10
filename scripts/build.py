@@ -540,17 +540,25 @@ def s_reviews(s):
     cards = []
     for r in s["items"]:
         body = "".join(f"<p>{E(t)}</p>" for t in r["text"])
-        src = ("Verified Purchase · " if r.get("verified") else "") + s["source"]
+        src = r.get("source") or (("Verified Purchase · " if r.get("verified") else "") + s["source"])
+        title = f'<h3 class="rev-title">{E(r["title"])}</h3>' if r.get("title") else ""
+        name = E(r["name"])
+        if r.get("href"):
+            name = f'<a href="{E(href(r["href"]))}" target="_blank" rel="noopener" data-event="credit_click" data-placement="book_reviews">{name}</a>'
+        if r.get("link"):
+            src = f'<a href="{E(href(r["link"]))}" target="_blank" rel="noopener" data-event="goodreads_click" data-placement="book_review_card">{E(src)}</a>'
+        else:
+            src = E(src)
         cards.append(f'''<figure class="rev reveal">
   <div class="rev-stars" role="img" aria-label="{r["stars"]} out of 5 stars">{star * r["stars"]}</div>
-  <blockquote><h3 class="rev-title">{E(r["title"])}</h3><div class="rev-body">{body}</div></blockquote><button type="button" class="rev-more-btn" aria-expanded="false">Read more</button>
-  <figcaption><span class="rev-name">{E(r["name"])}</span><span class="rev-src">{E(src)} · {E(r["date"])}</span></figcaption>
+  <blockquote>{title}<div class="rev-body">{body}</div></blockquote><button type="button" class="rev-more-btn" aria-expanded="false">Read more</button>
+  <figcaption><span class="rev-name">{name}</span><span class="rev-src">{src} · {E(r["date"])}</span></figcaption>
 </figure>''')
     return f'''<section class="reviews theme-cream" id="reviews" aria-labelledby="reviews-title">
   <div class="wrap">
     <div class="rev-head"><div><h2 class="sec-title" id="reviews-title">{E(s["title"])}</h2></div><div class="rev-nav"><button type="button" class="rev-arrow" data-dir="-1" aria-label="Previous reviews"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="rev-arrow" data-dir="1" aria-label="Next reviews"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
     <div class="rev-grid" tabindex="0" aria-label="Reader reviews, scroll sideways">{"".join(cards)}</div>
-    <div class="rev-bar" aria-hidden="true"><i></i></div><div class="btns rev-more"><a class="btn btn-blue" href="{E(href(s["href"]))}" target="_blank" rel="noopener" data-event="amazon_click" data-format="reviews" data-placement="book_reviews">{E(s["cta"])}</a></div>
+    <div class="rev-bar" aria-hidden="true"><i></i></div><div class="btns rev-more"><a class="btn btn-blue" href="{E(href(s["href"]))}" target="_blank" rel="noopener" data-event="amazon_click" data-format="reviews" data-placement="book_reviews">{E(s["cta"])}</a></div>{f'<p class="rev-alt"><a href="{E(href(s["cta2_href"]))}" target="_blank" rel="noopener" data-event="goodreads_click" data-placement="book_reviews">{E(s["cta2"])}</a></p>' if s.get("cta2") else ""}
   </div>
   <script>function T(n,p){{document.dispatchEvent(new CustomEvent("tcp:track",{{detail:{{name:n,params:p}}}}))}}document.querySelectorAll(".rev").forEach(function(c){{var b=c.querySelector(".rev-body"),t=c.querySelector(".rev-more-btn");function chk(){{c.classList.toggle("long",!c.classList.contains("open")&&b.scrollHeight>b.clientHeight+2)}}t.addEventListener("click",function(){{c.classList.add("open");c.classList.remove("long");t.setAttribute("aria-expanded","true");T("review_read_more",{{reviewer:c.querySelector(".rev-name").textContent}})}});chk();addEventListener("resize",chk)}});(function(){{var g=document.querySelector(".rev-grid"),bs=document.querySelectorAll(".rev-arrow");var bar=document.querySelector(".rev-bar i");function st(){{bs[0].disabled=g.scrollLeft<4;bs[1].disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-4;var w=g.clientWidth/g.scrollWidth;bar.style.width=(w*100)+"%";bar.style.transform="translateX("+(g.scrollLeft/g.clientWidth*100)+"%)"}}var busy=0,target=0;function step(){{var c=g.querySelector(".rev");return c.offsetWidth+parseFloat(getComputedStyle(g).columnGap||24)}}function glide(to){{var max=g.scrollWidth-g.clientWidth;to=Math.max(0,Math.min(max,to));target=to;var from=g.scrollLeft,d=to-from;if(Math.abs(d)<1)return;if(matchMedia("(prefers-reduced-motion: reduce)").matches){{g.scrollLeft=to;return}}var t0=performance.now(),D=700,edge=(to<=0||to>=max);busy++;g.style.scrollSnapType="none";function ease(t){{var c1=edge?0:1.15,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)}}function f(n){{var t=Math.min(1,(n-t0)/D);g.scrollLeft=from+d*ease(t);if(t<1&&target===to)requestAnimationFrame(f);else{{busy--;if(!busy)g.style.scrollSnapType=""}}}}requestAnimationFrame(f)}}bs.forEach(function(b){{b.addEventListener("click",function(){{var s=step(),base=busy?target:Math.round(g.scrollLeft/s)*s;glide(base+(+b.dataset.dir)*s);T("reviews_scroll",{{direction:+b.dataset.dir>0?"next":"previous"}})}})}});g.addEventListener("scroll",st,{{passive:true}});g.querySelectorAll(".rev").forEach(function(c,i){{c.style.setProperty("--i",i)}});if("IntersectionObserver" in window){{var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting&&g.querySelector(".rev.in"))e.target.classList.add("in");e.target.classList.toggle("off",e.intersectionRatio<.85)}})}},{{root:g,threshold:[0,.85,1]}});g.querySelectorAll(".rev").forEach(function(c){{io.observe(c)}})}}addEventListener("resize",st);st()}})();</script>
 </section>'''
