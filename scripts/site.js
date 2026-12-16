@@ -1,7 +1,7 @@
 /* The Clarity Protocol — small, calm interactions. No libraries. */
 (function () {
   var doc = document.documentElement;
-  doc.classList.add('js');
+  doc.classList.add('js'); window.TCPJS = 1;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Hero title: each word rises out of its own mask, line by line
