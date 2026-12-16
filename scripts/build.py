@@ -806,6 +806,7 @@ def page(p, articles):
 <meta http-equiv="Content-Security-Policy" content="{CSP}">
 <meta name="referrer" content="strict-origin-when-cross-origin">{base}
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(d){{d.classList.add("js");addEventListener("load",function(){{if(!window.TCPJS)d.classList.remove("js")}})}})(document.documentElement)</script>
 <title>{E(p["title"])}</title>
 <meta name="description" content="{E(p.get("description", SITE["description"]))}">
 {"" if p.get("root_base") else chr(60)+'link rel="canonical" href="'+E(canon)+'">'}{robots}
