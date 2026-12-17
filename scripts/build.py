@@ -673,7 +673,8 @@ def cookie_banner():
         c["text"] = c.get("text_ga_only", c["text"])  # Clarity not connected yet: don't mention it
     return f'''
 <div class="cookie" id="cookie" role="region" aria-label="Cookie notice"><p>{E(c["text"])} <a href="privacy.html">Privacy</a></p>
-  <div class="ck-b"><button type="button" class="btn btn-light btn-sm" data-c="no">{E(c["decline"])}</button><button type="button" class="btn btn-light btn-sm" data-c="yes">{E(c["accept"])}</button></div></div>'''
+  <div class="ck-b"><button type="button" class="btn btn-light btn-sm" data-c="no">{E(c["decline"])}</button><button type="button" class="btn btn-light btn-sm" data-c="yes">{E(c["accept"])}</button></div></div>
+<script>try{{if(!localStorage.getItem("tcp-consent"))document.getElementById("cookie").classList.add("show")}}catch(e){{}}</script>'''
 
 
 def json_ld(p):
@@ -823,6 +824,7 @@ def page(p, articles):
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/img/favicon.png" type="image/png" sizes="64x64"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Clarity">
 <link rel="preload" href="assets/fonts/nohemi-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/opensans-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles/site.css?v={V}">
 </head>
 <body{' class="light-top"' if p["sections"] and p["sections"][0].get("theme", "blue" if p["sections"][0]["type"] in ("hero", "page-hero") else "cream") != "blue" else ''}>
