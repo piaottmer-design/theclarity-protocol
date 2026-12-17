@@ -65,7 +65,7 @@
   initGA(saved === 'yes');
   if (saved === 'yes') load();
   if (ck) {
-    if (!saved) setTimeout(function () { ck.classList.add('show'); }, 1200);
+    if (!saved) ck.classList.add('show');   // shown at once (the page also shows it inline), so it never paints late
     ck.addEventListener('click', function (ev) { var b = ev.target.closest('[data-c]'); if (b) choose(b.dataset.c === 'yes'); });
   }
   document.addEventListener('click', function (ev) {
