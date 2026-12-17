@@ -49,8 +49,9 @@
     "privacy_label": "Privacy",
     "credits_logo": {
       "src": "assets/img/jnpr-wordmark.svg",
-      "href": "https://jnpr-club.com",
+      "href": "https://jnpr-club.com/web/?utm_source=theclarityprotocol&utm_medium=footer&utm_campaign=credit",
       "label": "JNPR: creative direction and design by Mariana Ortega",
+      "text": "Website by JNPR® Club",
       "after": "The Clarity Protocol © 2026. All rights reserved."
     },
     "credits_link": {
