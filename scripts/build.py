@@ -621,8 +621,10 @@ def credits_html(f):
     """Footer credits; the studio name links to its site (JNPR Club)."""
     if f.get("credits_logo"):
         lg = f["credits_logo"]
-        return (f'<a class="credit-logo" href="{E(lg["href"])}" target="_blank" rel="noopener" aria-label="{E(lg["label"])}">'
-                f'<img src="{E(lg["src"])}" alt="JNPR" width="57" height="14"></a> {E(lg["after"])}')
+        aria = "" if lg.get("text") else ' aria-label="' + E(lg["label"]) + '"'
+        txt = ("<span>" + E(lg["text"]) + "</span>") if lg.get("text") else ""
+        return (f'<a class="credit-logo" href="{E(lg["href"])}" target="_blank" rel="noopener" data-event="credit_click" data-placement="footer"{aria}>'
+                f'<img src="{E(lg["src"])}" alt="" width="57" height="14">{txt}</a> <span class="credit-after">{E(lg["after"])}</span>')
     txt, cl = E(f["credits"]), f.get("credits_link")
     if cl and E(cl["text"]) in txt:
         txt = txt.replace(E(cl["text"]), f'<a class="credit-link" href="{E(cl["href"])}" target="_blank" rel="noopener">{E(cl["text"])}</a>', 1)
