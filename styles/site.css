@@ -814,6 +814,10 @@ html{background:var(--blue)}
 .credit-logo{display:inline-flex;align-items:center;vertical-align:middle;margin-right:var(--s1);opacity:.9;transition:opacity .3s var(--ease)}
 .credit-logo:hover,.credit-logo:focus-visible{opacity:1}
 .credit-logo img{height:14px;width:auto}
+.credit-logo{gap:var(--s1);color:inherit;text-decoration:none}
+.credit-logo span{white-space:nowrap}
+.credit-logo:has(span)+.credit-after::before{content:"· "}
+@media (max-width:760px){.credit-logo:has(span)+.credit-after{display:block;margin-top:var(--s1)}.credit-logo:has(span)+.credit-after::before{content:none}}
 /* footer logo: same period animation, played when the footer comes into view */
 .footer-logo.logo-anim{display:block;height:auto;aspect-ratio:1;color:#F5F5F5;overflow:visible}
 .js .footer-logo .logo-dot{animation:none}
