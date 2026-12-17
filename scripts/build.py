@@ -678,7 +678,7 @@ def cookie_banner():
 
 def json_ld(p):
     pia = {"@type": "Person", "@id": SITE["url"] + "/#pia", "name": "Pia Miriam", "url": SITE["url"] + "/",
-           "sameAs": [LINKS["linkedin"], LINKS["substack_profile"], LINKS["substack"], "https://www.goodreads.com/author/show/70860414.Pia_Miriam", LINKS["amazon_author"], "https://www.piamiriamcolour.com/about", "https://www.instagram.com/coloursbypia_miriam/"],
+           "sameAs": [LINKS["linkedin"], LINKS["substack_profile"], LINKS["substack"], "https://www.goodreads.com/author/show/70860414.Pia_Miriam", LINKS["amazon_author"]],
            "jobTitle": "Author and health writer", "image": SITE["url"] + "/assets/img/pia.jpg",
            "description": "Pia Miriam is a health and nutrition writer and the author of The Clarity Protocol. She writes evidence-based, fact-checked articles, newsletters and supplement explainers for brands and publications, and the Substack newsletter Feed Your Brain.",
            "knowsAbout": ["Nutrition", "Brain health", "Gut health", "Blood sugar", "Supplements", "Health writing", "Wellbeing"],
