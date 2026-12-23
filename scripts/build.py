@@ -379,7 +379,7 @@ def s_trusted(s):
     items = s.get("items") or []
     if items:
         cards = "".join(f'''<article class="product trusted reveal">
-      <div class="product-img">{img(p["image"], p["image_alt"])}</div>
+      {('<div class="product-img">' + img(p["image"], p["image_alt"]) + '</div>') if p.get("image") else ""}
       <h3 class="h2">{E(p["name"])}</h3>
       <p class="brand">{E(p.get("brand", ""))}</p><p>{E(p["why"])}</p>
       <div class="buy">{button({"label": p.get("button") or "Buy on " + p["shop"], "href": p["href"], "external": True, "sponsored": True, "event": "outbound_click"}, "btn btn-blue")}
@@ -391,8 +391,8 @@ def s_trusted(s):
         grid = f'<div class="empty center reveal"><h3 class="h2">{E(e["title"])}</h3>{paras(e.get("paragraphs"))}{buttons(e.get("buttons"), "btn btn-blue")}</div>'
     small = f'<div class="small-print"><h2 class="h2">{E(s["small_print_title"])}</h2>{paras(s.get("small_print"))}</div>' if s.get("small_print") else ""
     return f'''<section class="trusted-sec {theme(s)}">
-  <div class="wrap"><div class="notices">{notes}</div>
-  <h2 class="sec-title center">{E(s["title"])}</h2>{grid}{small}</div>
+  <div class="wrap"><h2 class="sec-title center">{E(s["title"])}</h2>{grid}
+  <div class="notices">{notes}</div>{small}</div>
 </section>'''
 
 

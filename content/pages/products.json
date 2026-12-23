@@ -8,9 +8,9 @@
       "type": "page-hero",
       "theme": "blue",
       "title": "Products I trust.",
-      "sub": "What I actually use, in one place.",
+      "sub": "What I use and trust, in one place.",
       "paragraphs": [
-        "These are the products I use in my own kitchen and daily routine. Each one has a short note on why I chose it, and a button that takes you straight to where you can buy it."
+        "These are the products I use or have chosen for my own routine. Each one has a short note on why I picked it, and a button that takes you straight to where you can buy it."
       ]
     },
     {
@@ -22,7 +22,7 @@
           "title": "Affiliate links",
           "paragraphs": [
             "The buttons on this page are affiliate links. If you buy through one, I earn a small commission, at no extra cost to you.",
-            "I only list products I use myself. As an Amazon Associate I earn from qualifying purchases."
+            "I only list products I use myself or have chosen with the checklist in my book. As an Amazon Associate I earn from qualifying purchases."
           ]
         },
         {
@@ -45,7 +45,48 @@
         }
       ],
       "_how_to_add_a_product": "Add an object to items: {\"category\": \"Supplement\", \"name\": \"...\", \"brand\": \"...\", \"image\": \"assets/img/products/....webp\", \"image_alt\": \"...\", \"why\": \"One or two sentences in Pia's words. No health claims unless they are on the GB nutrition and health claims register.\", \"shop\": \"Amazon\", \"href\": \"https://www.amazon.co.uk/dp/ASIN?tag=piamiriambrai-21\"}",
-      "items": [],
+      "items": [
+        {
+          "category": "Omega-3",
+          "name": "Life & Soul High Strength Omega-3 Capsules",
+          "brand": "Bare Biology",
+          "why": "1,600 mg of EPA and DHA in two capsules, in natural triglyceride form. Every batch is independently tested by IFOS. It's my new pick: it ticks every point on my book's checklist.",
+          "shop": "Amazon",
+          "href": "https://link.amazon/B0cMVAWTX"
+        },
+        {
+          "category": "Electrolytes",
+          "name": "Cellular Hydration Electrolyte Powder",
+          "brand": "ARTAH",
+          "why": "A sugar-free electrolyte powder with magnesium, potassium and calcium. Stir it into a glass of water. I've tried it and it's going into my own routine.",
+          "shop": "Amazon",
+          "href": "https://link.amazon/B05jjVLIx"
+        },
+        {
+          "category": "Collagen",
+          "name": "True Collagen Powder",
+          "brand": "Ancient + Brave",
+          "why": "Hydrolysed type 1 collagen from grass-fed cows, sourced in the EU. One scoop stirs into coffee, tea or a smoothie. I chose it for its clean, simple ingredients.",
+          "shop": "Amazon",
+          "href": "https://link.amazon/B08eMcGE1"
+        },
+        {
+          "category": "Creatine",
+          "name": "Pure Creatine Monohydrate Powder",
+          "brand": "Free Soul",
+          "why": "Pure micronised creatine monohydrate with nothing added. It's the one I take every day.",
+          "shop": "Amazon",
+          "href": "https://link.amazon/B0i8Jfcy9"
+        },
+        {
+          "category": "Magnesium",
+          "name": "Magnesium Complex 6-in-1",
+          "brand": "SwissBioEnergetics",
+          "why": "Six forms of magnesium, including bisglycinate and citrate, with no oxide and no fillers. It also has vitamin D3, so check if you already take vitamin D. It's the one I use.",
+          "shop": "Amazon",
+          "href": "https://link.amazon/B0c0zzLiD"
+        }
+      ],
       "empty": {
         "title": "My list is on its way.",
         "paragraphs": [
