@@ -1,7 +1,7 @@
 {
   "file": "index.html",
-  "title": "The Clarity Protocol | Brain-First Nutrition by Pia Miriam",
-  "description": "Maximum fuel for your brain and body, so they can perform at their best. The Clarity Protocol, the book by Pia Miriam.",
+  "title": "The Clarity Protocol by Pia Miriam | Official Website",
+  "description": "The Clarity Protocol is the brain-first nutrition book by Pia Miriam, for clear thinking and steady energy. This is its official website.",
   "sections": [
     {
       "type": "hero",
@@ -20,7 +20,7 @@
         }
       ],
       "run": true,
-      "lead": "Brain-first nutrition. The book by Pia Miriam."
+      "lead": "The Clarity Protocol is the brain-first nutrition book by Pia Miriam."
     },
     {
       "type": "split",
